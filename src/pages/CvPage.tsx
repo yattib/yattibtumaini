@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Printer, Mail, Phone, MapPin, Github, Linkedin, ExternalLink } from "lucide-react";
+import { Printer, Mail, Phone, MapPin, Github, Linkedin, Instagram, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
@@ -30,6 +30,7 @@ export default function CvPage() {
                 <li className="flex gap-2"><Phone className="h-4 w-4 text-primary" /><a href={profile.phoneHref} className="hover:text-primary">{profile.phone}</a></li>
                 <li className="flex gap-2"><MapPin className="h-4 w-4 text-primary" />{profile.location}</li>
                 <li className="flex gap-2"><Github className="h-4 w-4 text-primary" /><a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-primary">GitHub</a></li>
+                <li className="flex gap-2"><Instagram className="h-4 w-4 text-primary" /><a href={profile.instagram} target="_blank" rel="noreferrer" className="hover:text-primary">{profile.instagramHandle}</a></li>
                 <li className="flex gap-2"><Linkedin className="h-4 w-4 text-primary" /><a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary">LinkedIn</a></li>
               </ul>
               <div>
@@ -42,7 +43,7 @@ export default function CvPage() {
             <div className="bg-card rounded-xl p-8 lg:p-10 shadow-card space-y-10">
               <div>
                 <Heading>Profile</Heading>
-                <p className="text-muted-foreground leading-relaxed">Front-end developer and Computer Science student in Nairobi. I build responsive, accessible websites and have published three practice projects from my internship: a real estate site, its admin dashboard and an interior design portfolio. I also work with PHP, Node.js, Python and SQL on the back end.</p>
+                <p className="text-muted-foreground leading-relaxed">Front-end developer and graphic designer based in Nairobi, currently completing a Diploma in Computer Science. I build responsive, accessible websites with a focus on visual quality and usability, and have delivered three web projects during my internship: a real estate platform, its admin dashboard and an interior design portfolio. Outside development, I practise photography and have a strong interest in videography and sound engineering.</p>
               </div>
               <div>
                 <Heading>Projects</Heading>
