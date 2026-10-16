@@ -2,10 +2,12 @@ export const profile = {
   name: "Yattib Tumaini",
   role: "Front-end developer",
   location: "Nairobi, Kenya",
-  email: "info@yattib.com",
+  email: "tumainiyattib@gmail.com",
   phone: "+254 116 608 948",
   phoneHref: "tel:+254116608948",
   github: "https://github.com/yattib",
+  instagram: "https://www.instagram.com/yattib_tumaini",
+  instagramHandle: "@yattib_tumaini",
   linkedin: "https://www.linkedin.com/in/yattib-tumaini-2ab8a42bb",
   languages: ["English – fluent", "Swahili – native", "French – intermediate"],
 };
@@ -63,15 +65,16 @@ export const projects = [
 ];
 
 export const skills = [
-  { title: "Front-end", items: "HTML5, CSS3, JavaScript, Bootstrap", text: "Responsive, accessible interfaces with clean, maintainable code." },
-  { title: "Back-end", items: "PHP, Python, Node.js", text: "Server-side logic, APIs and system structure." },
-  { title: "Databases", items: "MySQL, PostgreSQL, MongoDB", text: "Designing schemas and writing queries that stay fast." },
-  { title: "Tools", items: "Git, GitHub", text: "Version control and publishing." },
+  { title: "Front-end development", items: "HTML5, CSS3, JavaScript, Bootstrap", text: "Responsive, accessible interfaces built on clean, maintainable code." },
+  { title: "Graphic design", items: "Branding, layouts, social media visuals", text: "Visual identities and assets that keep a brand consistent across screen and print." },
+  { title: "Photography", items: "Portraits, events, street", text: "A personal practice that sharpens my eye for light, composition and detail." },
+  { title: "Media production", items: "Videography, sound engineering", text: "A growing interest in telling stories through moving image and clean audio." },
+  { title: "Tools", items: "Git, GitHub", text: "Version control and publishing workflows." },
 ];
 
 export const education = {
   title: "Diploma in Computer Science",
   school: "The East African University, Kitengela, Kenya",
   years: "2024–2026",
-  coursework: "Web development, database systems, software engineering, data structures, algorithms, network programming.",
+  coursework: "Web development, software engineering, data structures, algorithms, network programming.",
 };

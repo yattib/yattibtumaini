@@ -8,7 +8,7 @@ import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { profile } from "@/data/site";
 
-const needs = ["Not sure yet", "Website", "Web application", "Dashboard", "API or back end", "Something else"];
+const needs = ["Not sure yet", "Website", "Web application", "Dashboard", "Graphic design", "Photography", "Something else"];
 const budgets = ["Prefer to discuss", "Under $500", "$500 – $1,500", "$1,500 – $5,000", "Over $5,000"];
 const steps = [
   { title: "You tell me what you need", text: "The goal, who it's for, and any deadline." },
