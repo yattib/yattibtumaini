@@ -140,3 +140,22 @@
     font-family: 'JetBrains Mono', monospace;
   }
 }
+
+@layer components {
+  .article { @apply text-muted-foreground leading-relaxed; }
+  .article > * + * { @apply mt-4; }
+  .article h2 { @apply text-2xl font-bold text-foreground mt-10; }
+  .article h3 { @apply text-lg font-bold text-foreground mt-8; }
+  .article strong { @apply text-foreground font-semibold; }
+  .article a { @apply text-primary underline underline-offset-4; }
+  .article ul, .article ol { @apply pl-6 space-y-2; }
+  .article ul { @apply list-disc; }
+  .article ol { @apply list-decimal; }
+  .article li::marker { @apply text-primary; }
+  .article code { @apply font-mono text-sm bg-muted text-foreground px-1.5 py-0.5 rounded; }
+  .article pre { @apply bg-secondary text-secondary-foreground rounded-lg p-5 overflow-x-auto text-sm; }
+  .article pre code { @apply bg-transparent text-inherit p-0; }
+  .article .note, .article blockquote { @apply border-l-4 border-primary bg-primary/5 pl-4 py-3 pr-3 rounded-r; }
+  .article table { @apply w-full text-sm; }
+  .article td, .article th { @apply border-b border-border py-2 pr-4 text-left; }
+}
