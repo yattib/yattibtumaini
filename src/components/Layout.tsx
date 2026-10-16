@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Code2, Github, Linkedin } from "lucide-react";
+import { Menu, Code2, Github, Linkedin, Instagram } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/data/site";
 
@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Work", path: "/projects" },
+  { label: "Creative", path: "/creative" },
   { label: "Blog", path: "/blog" },
   { label: "CV", path: "/cv" },
   { label: "Contact", path: "/contact" },
@@ -94,7 +95,7 @@ function Footer() {
           <div>
             <div className="mb-4"><Logo /></div>
             <p className="text-sm text-secondary-foreground/70 leading-relaxed">
-              Front-end developer and Computer Science student in Nairobi, building responsive, accessible websites.
+              Front-end developer and graphic designer in Nairobi, crafting accessible interfaces with a strong visual identity.
             </p>
           </div>
           <div>
@@ -119,6 +120,7 @@ function Footer() {
             <h4 className="font-semibold mb-4">Elsewhere</h4>
             <div className="flex gap-3">
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="p-2 rounded-full bg-secondary-foreground/10 hover:text-primary transition-colors"><Github className="h-5 w-5" /></a>
+              <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="p-2 rounded-full bg-secondary-foreground/10 hover:text-primary transition-colors"><Instagram className="h-5 w-5" /></a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 rounded-full bg-secondary-foreground/10 hover:text-primary transition-colors"><Linkedin className="h-5 w-5" /></a>
             </div>
             <p className="text-sm text-secondary-foreground/70 mt-4">Available for new projects</p>

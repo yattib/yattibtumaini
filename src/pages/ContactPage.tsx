@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,7 +8,7 @@ import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { profile } from "@/data/site";
 
-const needs = ["Not sure yet", "Website", "Web application", "Dashboard", "API or back end", "Something else"];
+const needs = ["Not sure yet", "Website", "Web application", "Dashboard", "Graphic design", "Photography", "Something else"];
 const budgets = ["Prefer to discuss", "Under $500", "$500 – $1,500", "$1,500 – $5,000", "Over $5,000"];
 const steps = [
   { title: "You tell me what you need", text: "The goal, who it's for, and any deadline." },
@@ -55,6 +55,7 @@ export default function ContactPage() {
                 <li className="flex gap-2"><Phone className="h-4 w-4 text-primary" /><a href={profile.phoneHref} className="hover:text-primary">{profile.phone}</a></li>
                 <li className="flex gap-2"><MapPin className="h-4 w-4 text-primary" />{profile.location}</li>
                 <li className="flex gap-2"><Github className="h-4 w-4 text-primary" /><a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-primary">GitHub</a></li>
+                <li className="flex gap-2"><Instagram className="h-4 w-4 text-primary" /><a href={profile.instagram} target="_blank" rel="noreferrer" className="hover:text-primary">{profile.instagramHandle}</a></li>
                 <li className="flex gap-2"><Linkedin className="h-4 w-4 text-primary" /><a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary">LinkedIn</a></li>
               </ul>
             </div>
