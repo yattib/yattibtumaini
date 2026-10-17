@@ -132,6 +132,7 @@
 
   .bg-hero {
     background: var(--gradient-hero);
+    --primary-foreground: 0 0% 100%;
   }
 
   .bg-research {

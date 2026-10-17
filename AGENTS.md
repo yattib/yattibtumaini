@@ -4,3 +4,4 @@
 - Use /projects as the unified Work page and redirect legacy /creative visits there so existing links remain valid.
 - Manage the light/dark preference with next-themes and semantic CSS tokens so every page shares the same theme.
 - Keep contact enquiries as mailto drafts rather than claiming an email was delivered without an email service.
+- Render uploaded artwork in an inspectable image gallery with company grouping so original campaign layouts are not cropped.
