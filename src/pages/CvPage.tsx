@@ -3,7 +3,7 @@ import { Printer, Mail, Phone, MapPin, Github, Linkedin, Instagram, ExternalLink
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
-import { profile, projects, education, skills } from "@/data/site";
+import { profile, projects, education, skills, experience, practiceNote } from "@/data/site";
 
 function Heading({ children }: { children: string }) {
   return <h2 className="text-xl font-bold text-foreground border-b border-border pb-2 mb-4">{children}</h2>;
@@ -43,7 +43,15 @@ export default function CvPage() {
             <div className="bg-card rounded-xl p-8 lg:p-10 shadow-card space-y-10">
               <div>
                 <Heading>Profile</Heading>
-                <p className="text-muted-foreground leading-relaxed">Front-end developer and graphic designer based in Nairobi, currently completing a Diploma in Computer Science. I build responsive, accessible websites with a focus on visual quality and usability, and have delivered three web projects during my internship: a real estate platform, its admin dashboard and an interior design portfolio. Outside development, I practise photography and have a strong interest in videography and sound engineering.</p>
+                <p className="text-muted-foreground leading-relaxed">Front-end developer and graphic designer based in Nairobi, currently completing a Diploma in Computer Science. I build responsive, accessible websites with a focus on visual quality and usability. My experience includes front-end practice projects and client campaign design during an internship at RichlyRich Limited. Outside development, I practise photography and have a strong interest in videography and sound engineering.</p>
+              </div>
+              <div>
+                <Heading>Experience</Heading>
+                <h3 className="font-semibold text-foreground">{experience.company}</h3>
+                <p className="text-sm text-primary mt-1">{experience.role}</p>
+                <p className="text-sm text-muted-foreground font-mono-data mt-1">{experience.dates}</p>
+                <p className="text-sm text-muted-foreground mt-3">{experience.description}</p>
+                <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground mt-3">{experience.achievements.map((text) => <li key={text}>{text}</li>)}</ul>
               </div>
               <div>
                 <Heading>Projects</Heading>
@@ -51,7 +59,8 @@ export default function CvPage() {
                   {projects.map((p) => (
                     <div key={p.name}>
                       <a href={p.url} target="_blank" rel="noreferrer" className="font-semibold text-foreground hover:text-primary inline-flex items-center gap-1">{p.name} <ExternalLink className="h-3 w-3" /></a>
-                      <p className="text-xs text-primary font-mono-data mt-0.5">{p.type} – {p.stack.join(", ")} – practice project, internship</p>
+                       <p className="text-xs text-primary font-mono-data mt-0.5">{p.type} – {p.stack.join(", ")}</p>
+                       <p className="text-xs text-muted-foreground mt-1">{p.isPractice ? practiceNote : "Personal portfolio — this website."}</p>
                       <p className="text-sm text-muted-foreground mt-1">{p.summary}</p>
                     </div>
                   ))}

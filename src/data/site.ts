@@ -1,6 +1,8 @@
+import { heroMedia } from "./media";
+
 export const profile = {
   name: "Yattib Tumaini",
-  role: "Front-end developer",
+  role: "Front-end developer & graphic designer",
   location: "Nairobi, Kenya",
   email: "tumainiyattib@gmail.com",
   phone: "+254 116 608 948",
@@ -12,11 +14,24 @@ export const profile = {
   languages: ["English – fluent", "Swahili – native", "French – intermediate"],
 };
 
-export const practiceNote = "Practice project – built during my internship, not an official company site";
+export const practiceNote = "Concept / practice project — not the actual company's official website.";
+export const experience = {
+  company: "RichlyRich Limited",
+  role: "Front-end development & graphic design intern",
+  start: "2025-09",
+  end: "2026-02",
+  dates: "September 2025 – February 2026",
+  description: "Marketing agency internship combining front-end practice projects and client campaign design.",
+  achievements: [
+    "Designed social media posters for Mwewe Cleaning & Fumigation Services, PinPoint Hygiene Services Ltd and Trinitas International School while working under RichlyRich Limited.",
+    "Built three front-end concept projects: Estate Masters, its companion dashboard and FreeDrop. These are practice projects, not the companies' official websites.",
+  ],
+};
 
 export const projects = [
   {
     name: "Estate Masters",
+    isPractice: true,
     type: "Real estate website",
     url: "https://yattib.github.io/estate-masters/",
     linkLabel: "View live site",
@@ -32,6 +47,7 @@ export const projects = [
   },
   {
     name: "Estate Masters Dashboard",
+    isPractice: true,
     type: "Admin dashboard",
     url: "https://yattib.github.io/estate-masters-dashboard/",
     linkLabel: "View live dashboard",
@@ -48,6 +64,7 @@ export const projects = [
   },
   {
     name: "FreeDrop",
+    isPractice: true,
     type: "Interior design portfolio",
     url: "https://yattib.github.io/freedrop/",
     linkLabel: "View live site",
@@ -61,6 +78,21 @@ export const projects = [
       { label: "Trust", text: "Client testimonials and service descriptions." },
     ],
     stack: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
+  },
+  {
+    name: "Yattib Tumaini Portfolio",
+    isPractice: false,
+    type: "Personal portfolio",
+    url: "/",
+    linkLabel: "View portfolio",
+    image: heroMedia.desk,
+    summary: "My personal portfolio bringing front-end projects, graphic design and photography together.",
+    description: "This website showcases my front-end projects, agency campaign designs and personal photography, with a unified Work page and light and dark themes.",
+    details: [
+      { label: "Work", text: "Web projects, company design campaigns and photography in one place." },
+      { label: "Interface", text: "Responsive layouts, accessible navigation and light / dark themes." },
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
 ];
 

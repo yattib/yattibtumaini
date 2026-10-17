@@ -6,40 +6,27 @@ import { FadeUp, StaggerContainer, StaggerItem, CardHover } from "@/components/M
 import { Page, ContactCta } from "@/components/PageBits";
 import { projects, skills, practiceNote } from "@/data/site";
 import { posts } from "@/data/posts";
-import heroImage from "@/assets/hero-molecular.jpg";
+import { heroMedia } from "@/data/media";
 
 const skillIcons = [Monitor, Palette, Camera, Clapperboard, GitBranch];
 
 export default function HomePage() {
   return (
     <Page>
-      <section className="relative bg-hero min-h-[80vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <img src={heroImage} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 py-20">
-          <div className="max-w-3xl">
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary-foreground/90 bg-primary/25 border border-primary/40 rounded-full px-3 py-1 mb-6">
-              <span className="h-2 w-2 rounded-full bg-primary" /> Available for new projects
-            </motion.span>
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-primary-foreground leading-tight tracking-tighter">
-              Design-led front-end development.
-            </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }}
-              className="mt-6 text-lg text-primary-foreground/75 leading-relaxed max-w-2xl">
-              I'm Yattib Tumaini, a Nairobi-based front-end developer and graphic designer. I craft fast, accessible interfaces with a strong visual identity — bringing a photographer's eye for composition and detail to every screen.
-            </motion.p>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}
-              className="mt-8 flex flex-wrap gap-4">
-              <Button variant="hero" size="lg" asChild>
-                <Link to="/projects">See my work <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-              <Button variant="hero-outline" size="lg" asChild>
-                <Link to="/contact">Get in touch</Link>
-              </Button>
-            </motion.div>
+      <section className="relative home-hero flex items-center overflow-hidden">
+        <img src={heroMedia.desk} alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
+        <div className="absolute inset-0 hero-scrim" />
+        <div className="container mx-auto px-4 relative z-10 py-12 lg:py-20">
+          <div className="flex items-center gap-5 mb-6">
+            <img src={heroMedia.portrait} alt="Yattib Tumaini" className="hero-portrait w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-primary-foreground/50" />
+            <div><p className="text-primary-foreground/80 text-sm">Nairobi, Kenya</p><p className="text-primary-foreground font-medium mt-1">Front-end developer & graphic designer</p></div>
+          </div>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight max-w-3xl">Yattib Tumaini</motion.h1>
+          <p className="text-xl sm:text-2xl text-primary-foreground mt-4 font-medium">Design-led websites. Considered visuals.</p>
+          <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I build accessible front-end experiences and create graphic design that gives brands a clear visual voice. Photography brings an eye for light, composition and detail to my work.</p>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <Button variant="hero" size="lg" asChild><Link to="/projects">See my work <ArrowRight className="h-4 w-4" /></Link></Button>
+            <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Get in touch</Link></Button>
           </div>
         </div>
       </section>
@@ -51,13 +38,13 @@ export default function HomePage() {
               <div>
                 <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-3">Selected work</h2>
                 <p className="text-muted-foreground max-w-2xl">
-                  Practice projects built during my internship. The companies are fictional training briefs, not real clients.
+                  Front-end concepts and my personal portfolio. Internship projects are not the actual companies' official websites.
                 </p>
               </div>
-              <Button variant="outline" asChild><Link to="/projects">All project details</Link></Button>
+              <Button variant="outline" asChild><Link to="/projects">Explore all work</Link></Button>
             </div>
           </FadeUp>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {projects.map((p) => (
               <StaggerItem key={p.name}>
                 <CardHover className="bg-card rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-shadow h-full flex flex-col group">
@@ -67,7 +54,7 @@ export default function HomePage() {
                   <div className="p-6 flex flex-col flex-1">
                     <p className="text-xs font-medium text-primary mb-1">{p.type}</p>
                     <h3 className="text-lg font-semibold text-foreground mb-2">{p.name}</h3>
-                    <p className="text-xs text-muted-foreground italic mb-3">{practiceNote}</p>
+                    <p className="text-xs text-muted-foreground italic mb-3">{p.isPractice ? practiceNote : "Personal portfolio — this website."}</p>
                     <p className="text-muted-foreground text-sm leading-relaxed flex-1">{p.summary}</p>
                     <div className="flex flex-wrap gap-2 mt-4">
                       {p.stack.map((s) => (
