@@ -1,7 +1,9 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Code2, Github, Linkedin, Instagram } from "lucide-react";
+import { Menu, Code2, Github, Linkedin, Instagram, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/data/site";
 
@@ -9,7 +11,6 @@ const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Work", path: "/projects" },
-  { label: "Creative", path: "/creative" },
   { label: "Blog", path: "/blog" },
   { label: "CV", path: "/cv" },
   { label: "Contact", path: "/contact" },
@@ -22,7 +23,7 @@ function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2 ${className}`}>
       <Code2 className="h-7 w-7 text-primary" />
-      <span className="text-xl font-bold tracking-tight">Yattib Tumaini</span>
+      <span className="text-xl font-bold">Yattib Tumaini</span>
     </span>
   );
 }
@@ -30,13 +31,14 @@ function Logo({ className = "" }: { className?: string }) {
 function Header() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <header className="fixed top-0 w-full bg-card/95 backdrop-blur-sm border-b border-border z-50">
       <div className="container mx-auto flex items-center justify-between py-4 px-4">
         <Link to="/" className="text-foreground"><Logo /></Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
             const active = isActivePath(location.pathname, link.path);
             return (
@@ -56,11 +58,15 @@ function Header() {
           })}
         </nav>
 
+        <div className="flex items-center gap-1">
+        <Button variant="ghost" size="icon" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+          {resolvedTheme === "dark" ? <Sun /> : <Moon />}
+        </Button>
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild className="md:hidden">
-            <button className="p-2 text-muted-foreground hover:text-foreground" aria-label="Open menu">
+          <SheetTrigger asChild className="lg:hidden">
+            <Button variant="ghost" size="icon" aria-label="Open menu">
               <Menu className="h-6 w-6" />
-            </button>
+            </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-80 bg-card p-6">
             <div className="mb-8 text-foreground"><Logo /></div>
@@ -82,6 +88,7 @@ function Header() {
             </nav>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
     </header>
   );

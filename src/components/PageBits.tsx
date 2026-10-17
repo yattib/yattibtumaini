@@ -34,7 +34,7 @@ export function ContactCta() {
           <div className="bg-cta rounded-2xl p-10 lg:p-16 text-center">
             <h2 className="text-3xl lg:text-4xl font-bold text-primary-foreground mb-4">Have a project in mind?</h2>
             <p className="text-primary-foreground/80 max-w-xl mx-auto mb-8">
-              Send me what you need and a rough timeline. I usually reply within 1–2 business days.
+              Send me what you need and a rough timeline. I reply as soon as possible.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button variant="hero-outline" size="lg" asChild>
