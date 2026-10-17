@@ -1,18 +1,26 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ArrowRight, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero, ContactCta } from "@/components/PageBits";
-import { projects, practiceNote, profile } from "@/data/site";
+import { projects, practiceNote, profile, experience } from "@/data/site";
+import { designCampaigns, photography, photographyAlbum } from "@/data/media";
+import { PortfolioGallery } from "@/components/PortfolioGallery";
 
 export default function ProjectsPage() {
   return (
     <Page>
       <PageHero
         title="Work"
-        subtitle="Three websites I designed and built, all live online. They're practice projects from my internship, not production sites for the named businesses — the company names are fictional briefs, used to make the work feel real."
+        subtitle="Front-end websites, graphic design campaigns and personal photography."
       />
-      <section className="py-16 bg-background">
+      <nav aria-label="Work categories" className="border-b border-border bg-card">
+        <div className="container mx-auto px-4 flex flex-wrap gap-3 py-4">
+          {[['websites', 'Websites'], ['design', 'Graphic design'], ['photography', 'Photography']].map(([id, label]) => <Button key={id} variant="ghost" asChild><a href={`#${id}`}>{label}</a></Button>)}
+        </div>
+      </nav>
+      <section id="websites" className="py-16 bg-background">
         <div className="container mx-auto px-4 space-y-10">
+          <div><h2 className="text-3xl text-foreground mb-3">Websites</h2><p className="text-muted-foreground">Front-end concepts and my personal portfolio. The internship practice projects are not the actual companies' official websites.</p></div>
           {projects.map((p, i) => (
             <FadeUp key={p.name}>
               <article className="bg-card rounded-xl overflow-hidden shadow-card grid grid-cols-1 lg:grid-cols-2">
@@ -21,8 +29,8 @@ export default function ProjectsPage() {
                 </a>
                 <div className="p-8 lg:p-10">
                   <p className="text-sm font-medium text-primary mb-1">{p.type} – front-end</p>
-                  <h2 className="text-2xl font-bold text-foreground mb-2">{p.name}</h2>
-                  <p className="text-xs italic text-muted-foreground mb-4">{practiceNote}</p>
+                  <h3 className="text-2xl font-bold text-foreground mb-2">{p.name}</h3>
+                  <p className="text-xs italic text-muted-foreground mb-4">{p.isPractice ? practiceNote : "Personal portfolio — this website."}</p>
                   <p className="text-muted-foreground leading-relaxed mb-5">{p.description}</p>
                   <ul className="space-y-2 mb-5">
                     {p.details.map((d) => (
@@ -43,6 +51,25 @@ export default function ProjectsPage() {
           <p className="text-center text-muted-foreground">
             More code is on my <a href={profile.github} target="_blank" rel="noreferrer" className="text-primary hover:underline underline-offset-4">GitHub profile</a>, and you can find me on <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-primary hover:underline underline-offset-4">LinkedIn</a>.
           </p>
+        </div>
+      </section>
+      <section id="design" className="py-16 bg-muted/50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl text-foreground mb-3">Graphic design</h2>
+          <p className="text-muted-foreground leading-relaxed max-w-3xl mb-10">Social media posters designed while working under <strong className="text-foreground">RichlyRich Limited</strong>, a marketing agency, during my internship ({experience.dates}). The campaigns below are grouped by client company.</p>
+          <div className="space-y-14">{designCampaigns.map((campaign) => <div key={campaign.company}><h3 className="text-xl text-foreground mb-5">{campaign.company} <span className="text-sm font-normal text-muted-foreground">· {campaign.items.length} designs</span></h3><PortfolioGallery items={campaign.items} kind="design" /></div>)}</div>
+        </div>
+      </section>
+      <section id="photography" className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl text-foreground mb-3">Photography</h2>
+          <p className="text-muted-foreground mb-8">A personal practice in light, composition and moments worth keeping.</p>
+          <PortfolioGallery items={photography} kind="photo" />
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button asChild><a href={photographyAlbum} target="_blank" rel="noreferrer">Show more <ArrowRight className="h-4 w-4" /></a></Button>
+            <Button variant="outline" asChild><a href={profile.instagram} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" />Instagram</a></Button>
+          </div>
+          <div className="mt-12 border-t border-border pt-8"><h3 className="text-xl text-foreground mb-3">Media interests</h3><p className="text-muted-foreground">Alongside photography, I have a growing interest in videography and sound engineering — exploring visual storytelling, editing, recording and mixing.</p></div>
         </div>
       </section>
       <ContactCta />
