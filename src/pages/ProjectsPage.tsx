@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero, ContactCta } from "@/components/PageBits";
 import { projects, practiceNote, profile, experience } from "@/data/site";
-import { designCampaigns, photography, photographyAlbum } from "@/data/media";
+import { designCampaigns, photography } from "@/data/media";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
 export default function ProjectsPage() {
