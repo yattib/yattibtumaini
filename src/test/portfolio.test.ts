@@ -15,8 +15,8 @@ describe("Portfolio requirements", () => {
   it("records the exact internship period", () => {
     expect([experience.company, experience.start, experience.end]).toEqual(["RichlyRich Limited", "2025-09", "2026-02"]);
   });
-  it("features exactly five photographs with the specified album", () => {
-    expect(photography).toHaveLength(5);
+  it("features the full photograph collection with the specified album", () => {
+    expect(photography).toHaveLength(11);
     expect(photographyAlbum).toBe("https://photos.app.goo.gl/jwSsjLg1sp9NGRuAA");
   });
   it("preserves each company's supplied design group", () => {
