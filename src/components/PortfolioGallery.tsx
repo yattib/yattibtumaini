@@ -4,20 +4,28 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GalleryItem } from "@/data/media";
 
-export function PortfolioGallery({ items, kind }: { items: GalleryItem[]; kind: "design" | "photo" }) {
+/**
+ * Masonry gallery in the style of a photo stream: plain images packed in
+ * columns, no cards, no captions, no hover animation. Clicking an image
+ * opens a lightbox with prev/next navigation.
+ */
+export function PortfolioGallery({ items }: { items: GalleryItem[]; kind?: "design" | "photo" }) {
   const [selected, setSelected] = useState<number | null>(null);
   const current = selected === null ? undefined : items[selected];
   const move = (step: number) => setSelected((index) => index === null ? null : (index + step + items.length) % items.length);
   return (
     <>
-      <div className={`grid gap-6 ${kind === "design" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
-        {items.map((item) => (
-          <figure key={item.title} className="overflow-hidden rounded-lg bg-card border border-border shadow-card">
-            <Button variant="ghost" className={`block h-auto w-full p-0 rounded-none overflow-hidden ${kind === "design" ? "aspect-square" : "aspect-[4/3]"}`} onClick={() => setSelected(items.indexOf(item))} aria-label={`View ${item.title}`}>
-              <img src={item.image} alt={item.title} loading="lazy" className={`w-full h-full ${kind === "design" ? "object-contain" : "object-cover"} transition-transform duration-300 hover:scale-[1.02]`} />
-            </Button>
-            <figcaption className="p-4"><p className="font-semibold text-foreground">{item.title}</p><p className="text-sm text-muted-foreground mt-1">{item.caption}</p></figcaption>
-          </figure>
+      <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 [&>button]:mb-3">
+        {items.map((item, index) => (
+          <button
+            key={item.title}
+            type="button"
+            onClick={() => setSelected(index)}
+            aria-label={`View ${item.title}`}
+            className="block w-full break-inside-avoid overflow-hidden rounded-md cursor-pointer"
+          >
+            <img src={item.image} alt={item.title} loading="lazy" className="w-full h-auto block" />
+          </button>
         ))}
       </div>
       <Dialog open={current !== undefined} onOpenChange={(open) => { if (!open) setSelected(null); }}>

@@ -1,9 +1,10 @@
 import { ExternalLink, ArrowRight, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero, ContactCta } from "@/components/PageBits";
 import { projects, practiceNote, profile, experience } from "@/data/site";
-import { designCampaigns, photography, photographyAlbum } from "@/data/media";
+import { designCampaigns, photography } from "@/data/media";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
 export default function ProjectsPage() {
@@ -64,9 +65,20 @@ export default function ProjectsPage() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl text-foreground mb-3">Photography</h2>
           <p className="text-muted-foreground mb-8">A personal practice in light, composition and moments worth keeping.</p>
-          <PortfolioGallery items={photography} kind="photo" />
+          <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 [&>*]:mb-3">
+            {photography.slice(0, 7).map((item) => (
+              <div key={item.title} className="break-inside-avoid overflow-hidden rounded-md">
+                <img src={item.image} alt={item.title} loading="lazy" className="w-full h-auto block" />
+              </div>
+            ))}
+            <Link to="/photography" className="relative block break-inside-avoid overflow-hidden rounded-md group" aria-label="Show more photographs">
+              <img src={photography[7].image} alt={photography[7].title} loading="lazy" className="w-full h-auto block" />
+              <span className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
+                <span className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Show more <ArrowRight className="h-4 w-4" /></span>
+              </span>
+            </Link>
+          </div>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button asChild><a href={photographyAlbum} target="_blank" rel="noreferrer">Show more <ArrowRight className="h-4 w-4" /></a></Button>
             <Button variant="outline" asChild><a href={profile.instagram} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" />Instagram</a></Button>
           </div>
           <div className="mt-12 border-t border-border pt-8"><h3 className="text-xl text-foreground mb-3">Media interests</h3><p className="text-muted-foreground">Alongside photography, I have a growing interest in videography and sound engineering — exploring visual storytelling, editing, recording and mixing.</p></div>
