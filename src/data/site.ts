@@ -30,6 +30,21 @@ export const experience = {
 
 export const projects = [
   {
+    name: "Yattib Tumaini Portfolio",
+    isPractice: false,
+    type: "Personal portfolio",
+    url: "/",
+    linkLabel: "View portfolio",
+    image: heroMedia.desk,
+    summary: "My personal portfolio bringing front-end projects, graphic design and photography together.",
+    description: "This website showcases my front-end projects, agency campaign designs and personal photography, with a unified Work page and light and dark themes.",
+    details: [
+      { label: "Work", text: "Web projects, company design campaigns and photography in one place." },
+      { label: "Interface", text: "Responsive layouts, accessible navigation and light / dark themes." },
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+  },
+  {
     name: "Estate Masters",
     isPractice: true,
     type: "Real estate website",
@@ -78,21 +93,6 @@ export const projects = [
       { label: "Trust", text: "Client testimonials and service descriptions." },
     ],
     stack: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
-  },
-  {
-    name: "Yattib Tumaini Portfolio",
-    isPractice: false,
-    type: "Personal portfolio",
-    url: "/",
-    linkLabel: "View portfolio",
-    image: heroMedia.desk,
-    summary: "My personal portfolio bringing front-end projects, graphic design and photography together.",
-    description: "This website showcases my front-end projects, agency campaign designs and personal photography, with a unified Work page and light and dark themes.",
-    details: [
-      { label: "Work", text: "Web projects, company design campaigns and photography in one place." },
-      { label: "Interface", text: "Responsive layouts, accessible navigation and light / dark themes." },
-    ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
 ];
 
