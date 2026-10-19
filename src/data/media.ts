@@ -5,6 +5,12 @@ import goldenHour from "@/assets/PSX_20250825_203322_1.jpg.asset.json";
 import canopy from "@/assets/20241121_081739~2.jpg.asset.json";
 import macro from "@/assets/20241007_150933.jpg.asset.json";
 import industrial from "@/assets/IMG-20230420-WA0006.jpg.asset.json";
+import photoEvening from "@/assets/20250505_184626.jpg.asset.json";
+import photoEffects from "@/assets/20250530_181616-EFFECTS.jpg.asset.json";
+import photoJuly from "@/assets/20250721_132620.jpg.asset.json";
+import photoJune from "@/assets/20260615_095831.jpg.asset.json";
+import photoWa7 from "@/assets/IMG-20230420-WA0007.jpg.asset.json";
+import photoTitle from "@/assets/Title.jpg.asset.json";
 import campaign0_0 from "@/assets/10022026.jpg.asset.json";
 import campaign0_1 from "@/assets/12022026.1.jpg.asset.json";
 import campaign0_2 from "@/assets/28012026.1.jpg.asset.json";
@@ -34,6 +40,12 @@ export const photography: GalleryItem[] = [
   { title: "Under the canopy", caption: "Light and greenery on campus", image: canopy.url },
   { title: "Small worlds", caption: "A closer look at nature", image: macro.url },
   { title: "Steel & sky", caption: "Industrial form under dramatic clouds", image: industrial.url },
+  { title: "Evening tones", caption: "Colour and calm at dusk", image: photoEvening.url },
+  { title: "In another light", caption: "Playing with effects and mood", image: photoEffects.url },
+  { title: "Open air", caption: "A quiet moment outdoors", image: photoJuly.url },
+  { title: "Still frame", caption: "Everyday scenes, seen slowly", image: photoJune.url },
+  { title: "Second take", caption: "Industrial form, revisited", image: photoWa7.url },
+  { title: "Title shot", caption: "A frame worth keeping", image: photoTitle.url },
 ];
 export const designCampaigns = [
   { company: "Mwewe Cleaning & Fumigation Services", items: [
