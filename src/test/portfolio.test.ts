@@ -35,3 +35,9 @@ describe("production checklist", () => {
   it("flags a bad email", () => expect(enquiryErrors({ ...ok, email: "nope" }).email).toBeDefined());
   it("each page has its own title", () => expect(pageMeta("/cv").title).not.toBe(pageMeta("/").title));
 });
+
+import { albumPhotos, allPhotos } from "@/data/media";
+describe("photography page", () => {
+  it("includes all 55 album photos", () => expect(albumPhotos).toHaveLength(55));
+  it("shows curated shots plus the album", () => expect(allPhotos).toHaveLength(66));
+});
