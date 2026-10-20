@@ -27,3 +27,11 @@ describe("Portfolio requirements", () => {
     expect(projects.find((project) => project.name === "Yattib Tumaini Portfolio")?.isPractice).toBe(false);
   });
 });
+import { enquiryErrors } from "@/data/contact";
+import { pageMeta } from "@/data/meta";
+describe("production checklist", () => {
+  const ok = { name: "A", email: "a@b.co", need: "Website", budget: "Under $100", message: "I need a new site" };
+  it("valid enquiry has no errors", () => expect(enquiryErrors(ok)).toEqual({}));
+  it("flags a bad email", () => expect(enquiryErrors({ ...ok, email: "nope" }).email).toBeDefined());
+  it("each page has its own title", () => expect(pageMeta("/cv").title).not.toBe(pageMeta("/").title));
+});

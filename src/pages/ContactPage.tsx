@@ -1,4 +1,6 @@
 import { FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import { Mail, Phone, MapPin, Github, Linkedin, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { profile } from "@/data/site";
-import { needs, budgets, isEnquiryValid, enquiryMailto } from "@/data/contact";
+import { needs, budgets, enquiryErrors, enquiryMailto, type EnquiryErrors } from "@/data/contact";
 
 const steps = [
   { title: "You tell me what you need", text: "The goal, who it's for, and any deadline." },
@@ -18,14 +20,22 @@ const selectClass = "flex h-10 w-full rounded-md border border-input bg-backgrou
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", need: "", budget: budgets[0], message: "" });
-  const [draftOpened, setDraftOpened] = useState(false);
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [sending, setSending] = useState(false);
+  const navigate = useNavigate();
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!isEnquiryValid(form)) return;
+    const found = enquiryErrors(form);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      document.getElementById(Object.keys(found)[0])?.focus();
+      return;
+    }
+    setSending(true);
     window.location.href = enquiryMailto(form, profile.email);
-    setDraftOpened(true);
+    setTimeout(() => navigate("/thank-you"), 800);
   };
 
   return (
@@ -34,19 +44,18 @@ export default function ContactPage() {
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
           <FadeUp className="lg:col-span-2">
-            <form onSubmit={submit} className="bg-card rounded-xl p-8 lg:p-10 shadow-card space-y-5">
+            <form noValidate onSubmit={submit} className="bg-card rounded-xl p-8 lg:p-10 shadow-card space-y-5">
               <h2 className="text-2xl font-bold text-foreground">Send a message</h2>
               <div className="grid sm:grid-cols-2 gap-5">
-                <div className="space-y-2"><Label htmlFor="name">Your name</Label><Input id="name" required value={form.name} onChange={set("name")} /></div>
-                <div className="space-y-2"><Label htmlFor="email">Email address</Label><Input id="email" type="email" required value={form.email} onChange={set("email")} /></div>
+                <div className="space-y-2"><Label htmlFor="name">Your name</Label><Input id="name" required aria-invalid={!!errors.name} aria-describedby="name-err" className={errors.name ? "border-destructive" : ""} value={form.name} onChange={set("name")} />{errors.name && <p id="name-err" className="text-sm text-destructive">{errors.name}</p>}</div>
+                <div className="space-y-2"><Label htmlFor="email">Email address</Label><Input id="email" type="email" required aria-invalid={!!errors.email} aria-describedby="email-err" className={errors.email ? "border-destructive" : ""} value={form.email} onChange={set("email")} />{errors.email && <p id="email-err" className="text-sm text-destructive">{errors.email}</p>}</div>
                 <div className="space-y-2"><Label htmlFor="need">What do you need?</Label>
-                  <select id="need" required className={selectClass} value={form.need} onChange={set("need")}><option value="" disabled>Select a service</option>{needs.map((n) => <option key={n}>{n}</option>)}</select></div>
+                  <select id="need" required className={selectClass} value={form.need} onChange={set("need")}><option value="" disabled>Select a service</option>{needs.map((n) => <option key={n}>{n}</option>)}</select>{errors.need && <p className="text-sm text-destructive">{errors.need}</p>}</div>
                 <div className="space-y-2"><Label htmlFor="budget">Budget (optional)</Label>
                   <select id="budget" className={selectClass} value={form.budget} onChange={set("budget")}>{budgets.map((n) => <option key={n}>{n}</option>)}</select></div>
               </div>
-              <div className="space-y-2"><Label htmlFor="message">Message</Label><Textarea id="message" rows={6} required value={form.message} onChange={set("message")} /></div>
-              <Button type="submit" size="lg">Send message</Button>
-              {draftOpened && <p role="status" className="text-sm text-muted-foreground">Your email draft is ready in your email app. Send it there to complete your enquiry.</p>}
+              <div className="space-y-2"><Label htmlFor="message">Message</Label><Textarea id="message" rows={6} required aria-invalid={!!errors.message} className={errors.message ? "border-destructive" : ""} value={form.message} onChange={set("message")} />{errors.message && <p className="text-sm text-destructive">{errors.message}</p>}</div>
+              <Button type="submit" size="lg" disabled={sending}>{sending ? <><Loader2 className="h-4 w-4 animate-spin" /> Opening your email…</> : "Send message"}</Button>
             </form>
           </FadeUp>
           <FadeUp delay={0.1} className="space-y-6">

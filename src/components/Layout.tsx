@@ -134,7 +134,9 @@ function Footer() {
           </div>
         </div>
         <div className="border-t border-secondary-foreground/15 mt-10 pt-6 text-center text-xs text-secondary-foreground/50">
-          © {new Date().getFullYear()} Yattib Tumaini. All rights reserved.
+          © {new Date().getFullYear()} Yattib Tumaini. All rights reserved. ·{" "}
+          <Link to="/privacy" className="hover:text-primary">Privacy</Link> ·{" "}
+          <Link to="/terms" className="hover:text-primary">Terms</Link>
         </div>
       </div>
     </footer>
@@ -145,7 +147,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 pt-[73px]">
+      <main className="flex-1 pt-[73px] pb-16 lg:pb-0">
         <AnimatePresence mode="wait">{children}</AnimatePresence>
       </main>
       <Footer />
