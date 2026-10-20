@@ -74,3 +74,13 @@ export const designCampaigns = [
     { title: "Developing STEM skills", caption: "Social media campaign design", image: campaign2_3.url },
   ] },
 ];
+
+import albumAssets from "@/assets/album-photos.assets.json";
+/** Photos imported from the shared Google Photos album. */
+export const albumPhotos: GalleryItem[] = albumAssets.map((a, i) => ({
+  title: `Album photo ${i + 1}`,
+  caption: "From the photography album",
+  image: a.url,
+}));
+/** Everything shown on the Photography page: curated shots first, then the album. */
+export const allPhotos: GalleryItem[] = [...photography, ...albumPhotos];
