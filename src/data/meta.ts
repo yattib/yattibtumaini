@@ -19,6 +19,6 @@ const pages: Record<string, Meta> = {
 export function pageMeta(pathname: string): Meta {
   if (pages[pathname]) return pages[pathname];
   const post = posts.find((p) => `/blog/${p.slug}` === pathname);
-  if (post) return { title: `${post.title} — ${name}`, description: post.excerpt ?? pages["/blog"].description };
+  if (post) return { title: `${post.title} — ${name}`, description: post.excerpt };
   return { title: `Page not found — ${name}`, description: "This page doesn't exist." };
 }

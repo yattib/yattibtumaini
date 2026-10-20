@@ -8,3 +8,12 @@ export function enquiryMailto(form: ContactEnquiry, recipient: string) {
   const body = `Name: ${form.name}\nEmail: ${form.email}\nNeed: ${form.need}\nBudget: ${form.budget}\n\n${form.message}`;
   return `mailto:${recipient}?subject=${encodeURIComponent(`Project enquiry from ${form.name}`)}&body=${encodeURIComponent(body)}`;
 }
+export type EnquiryErrors = Partial<Record<"name" | "email" | "need" | "message", string>>;
+export function enquiryErrors(form: ContactEnquiry): EnquiryErrors {
+  const e: EnquiryErrors = {};
+  if (!form.name.trim()) e.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Please enter a valid email address.";
+  if (!needs.includes(form.need)) e.need = "Please choose what you need.";
+  if (form.message.trim().length < 10) e.message = "Please describe your project (at least 10 characters).";
+  return e;
+}

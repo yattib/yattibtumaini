@@ -15,6 +15,8 @@ import BlogPostPage from "./pages/BlogPostPage";
 import CvPage from "./pages/CvPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
+import { PrivacyPage, TermsPage, ThankYouPage } from "./pages/LegalPages";
+import { PageMeta, CookieBanner, StickyMobileCta } from "@/components/SiteExtras";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +40,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollTop />
+        <PageMeta />
+        <CookieBanner />
+        <StickyMobileCta />
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -49,6 +54,9 @@ const App = () => (
             <Route path="/creative" element={<Navigate to="/projects#design" replace />} />
             <Route path="/cv" element={<CvPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/thank-you" element={<ThankYouPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
