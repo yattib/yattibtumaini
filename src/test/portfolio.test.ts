@@ -36,8 +36,20 @@ describe("production checklist", () => {
   it("each page has its own title", () => expect(pageMeta("/cv").title).not.toBe(pageMeta("/").title));
 });
 
-import { albumPhotos, allPhotos } from "@/data/media";
+import { albumPhotos, allPhotos, featuredPhotos } from "@/data/media";
+import { photoTimestamp } from "@/lib/photo-collection";
 describe("photography page", () => {
-  it("includes all 55 album photos", () => expect(albumPhotos).toHaveLength(55));
-  it("shows curated shots plus the album", () => expect(allPhotos).toHaveLength(66));
+  it("refreshes the 51-photo album and removes two repeated edited copies", () => expect(albumPhotos).toHaveLength(49));
+  it("keeps three chat-only shots without repeating eight album matches", () => {
+    expect(allPhotos).toHaveLength(52);
+    expect(new Set(allPhotos.map((photo) => photo.photoId)).size).toBe(52);
+  });
+  it("orders the full gallery newest first by available photo dates", () => {
+    expect(allPhotos[0]?.takenAt).toBe("2026-10-18T15:27:25+00:00");
+    expect(allPhotos.map(photoTimestamp)).toEqual([...allPhotos.map(photoTimestamp)].sort((a, b) => b - a));
+  });
+  it("features the first eight newest unique photos on Work", () => {
+    expect(featuredPhotos).toHaveLength(8);
+    expect(featuredPhotos).toEqual(allPhotos.slice(0, 8));
+  });
 });
