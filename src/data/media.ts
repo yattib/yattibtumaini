@@ -30,10 +30,13 @@ import campaign2_0 from "@/assets/06022026-2.jpg.asset.json";
 import campaign2_1 from "@/assets/10022026-3.jpg.asset.json";
 import campaign2_2 from "@/assets/27012026-3.jpg.asset.json";
 import campaign2_3 from "@/assets/28012026-2.jpg.asset.json";
+import albumAssets from "@/assets/album-photos.assets.json";
+import photoImport from "@/data/photo-import.json";
+import { uniqueNewestPhotos } from "@/lib/photo-collection";
 
 export const heroMedia = { portrait: portrait.url, desk: desk.url };
 export const photographyAlbum = "https://photos.app.goo.gl/jwSsjLg1sp9NGRuAA";
-export type GalleryItem = { title: string; caption: string; image: string };
+export type GalleryItem = { title: string; caption: string; image: string; photoId?: string; takenAt?: string; modifiedAt?: string; width?: number; height?: number };
 export const photography: GalleryItem[] = [
   { title: "In the moment", caption: "Outdoor portrait · Nairobi", image: photoPortrait.url },
   { title: "The last light", caption: "Golden-hour silhouettes", image: goldenHour.url },
@@ -75,12 +78,22 @@ export const designCampaigns = [
   ] },
 ];
 
-import albumAssets from "@/assets/album-photos.assets.json";
-/** Photos imported from the shared Google Photos album. */
-export const albumPhotos: GalleryItem[] = albumAssets.map((a, i) => ({
-  title: `Album photo ${i + 1}`,
-  caption: "From the photography album",
-  image: a.url,
-}));
-/** Everything shown on the Photography page: curated shots first, then the album. */
-export const allPhotos: GalleryItem[] = [...photography, ...albumPhotos];
+/** Source metadata is separate from asset registration dates. */
+export const albumPhotos = albumAssets.flatMap((asset, index) => {
+  const metadata = photoImport.photos[index];
+  if (!metadata) return [];
+  return [{ ...metadata, caption: "From the photography album", image: asset.url }];
+});
+const curatedAssets = [photoPortrait, goldenHour, canopy, macro, industrial, photoEvening, photoEffects, photoJuly, photoJune, photoWa7, photoTitle];
+const matches: Record<string, { photoId: string; takenAt: string }> = photoImport.curatedMatches;
+const curatedPhotos = photography.flatMap((photo, index) => {
+  const asset = curatedAssets[index];
+  if (!asset) return [];
+  const match = matches[asset.original_filename];
+  const date = asset.original_filename.match(/(?:PSX_)?(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/);
+  const takenAt = date ? `${date[1]}-${date[2]}-${date[3]}T${date[4]}:${date[5]}:${date[6]}+03:00` : undefined;
+  return [{ ...photo, photoId: match?.photoId ?? `curated:${asset.original_filename}`, takenAt: match?.takenAt ?? takenAt }];
+});
+/** Album versions take precedence; chat-only shots remain without duplicate copies. */
+export const allPhotos = uniqueNewestPhotos([...albumPhotos, ...curatedPhotos]);
+export const featuredPhotos = allPhotos.slice(0, 8);

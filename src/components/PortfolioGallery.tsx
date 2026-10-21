@@ -17,15 +17,16 @@ export function PortfolioGallery({ items }: { items: GalleryItem[]; kind?: "desi
     <>
       <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 [&>button]:mb-3">
         {items.map((item, index) => (
-          <button
-            key={item.title}
+          <Button
+            key={item.photoId ?? item.image}
+            variant="ghost"
             type="button"
             onClick={() => setSelected(index)}
             aria-label={`View ${item.title}`}
-            className="block w-full break-inside-avoid overflow-hidden rounded-md cursor-pointer"
+            className="block w-full h-auto p-0 break-inside-avoid overflow-hidden rounded-md cursor-pointer hover:bg-transparent"
           >
-            <img src={item.image} alt={item.title} loading="lazy" className="w-full h-auto block" />
-          </button>
+            <img src={item.image} alt={item.title} width={item.width} height={item.height} loading="lazy" className="w-full h-auto block" />
+          </Button>
         ))}
       </div>
       <Dialog open={current !== undefined} onOpenChange={(open) => { if (!open) setSelected(null); }}>
