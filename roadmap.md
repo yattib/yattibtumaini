@@ -5,6 +5,6 @@
 - [x] Add reference dark mode and update contact service, budgets and availability.
 - [x] Verify navigation, galleries, theme, contact and CV across screen sizes.
 - [x] Import the 55 Google Photos album pictures into the Photography page.
-- [ ] Re-extract the updated album and remove duplicates across the photo collection.
-- [ ] Sort photos newest first using available source dates and update Work previews.
-- [ ] Run photo rules tests and verify both galleries and lightbox.
+- [x] Re-extract the updated album and remove duplicates across the photo collection.
+- [x] Sort photos newest first using available source dates and update Work previews.
+- [x] Run photo rules tests and verify both galleries and lightbox.
