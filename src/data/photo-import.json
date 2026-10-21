@@ -1,0 +1,388 @@
+{
+  "refreshedAt": "2026-10-21T07:16:32.719116+00:00",
+  "sourceCount": 51,
+  "removedAlbumCopies": [
+    5,
+    21
+  ],
+  "dateBasis": "Google Photos timeline date; last-modified is not exposed. Original filename dates are used only for chat-only photos with date-bearing filenames.",
+  "photos": [
+    {
+      "photoId": "AF1QipPNFZNZcdSmC5hRF65GNLQLPEDaMyr7nk79GBKE",
+      "takenAt": "2026-10-18T15:27:25+00:00",
+      "title": "Ginger cat on the grass",
+      "width": 768,
+      "height": 908
+    },
+    {
+      "photoId": "AF1QipMkbCs5bZ_bxOM3C1TkN36E3lOrsKvU8e4Keers",
+      "takenAt": "2026-06-15T06:58:31.502000+00:00",
+      "title": "Garden beside a building",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipN3ake6RyUPyPaQbJI7ynkzaew8TJc3TEM3-GwO",
+      "takenAt": "2026-05-25T15:25:03.051000+00:00",
+      "title": "Sunset beneath dark clouds",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipO73C4McwPcPs1bD56ZGY81k4W6ZlMFqY9IHpuN",
+      "takenAt": "2026-05-25T15:24:36.514000+00:00",
+      "title": "Clouds at sundown",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipM6gSWrQdInCmaCWCFU6IWCX2s9274LgjmnAA5I",
+      "takenAt": "2026-03-28T15:50:30.327000+00:00",
+      "title": "Warm evening horizon",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipM3f3F31jfpE0b7j-IwcIscWc1MJO3lh_2lVXk5",
+      "takenAt": "2026-03-28T13:56:26.891000+00:00",
+      "title": "Portrait in an open field",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMwzRmlAXkWxSd_sn9u8f1QmjYOGNIcs2-vgCto",
+      "takenAt": "2026-03-28T11:09:24.460000+00:00",
+      "title": "Walking through the meadow",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipNTtyStOQmQ_Bzl6DEut2KRuaE4U5A0lcYoOT7h",
+      "takenAt": "2026-03-28T11:01:06.103000+00:00",
+      "title": "Green fields beneath the hills",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipP-pC0vmt2O3e8LCsQuB4fwbmdbviFY81GtW4_o",
+      "takenAt": "2025-12-19T15:54:23.159000+00:00",
+      "title": "Pendant lights overhead",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMQ0gRGcZCDVPjur_K8xq_rprCBllpwxVSnL9a5",
+      "takenAt": "2025-11-22T15:46:50.103000+00:00",
+      "title": "A quiet dusk",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipP6jn8FZOeJmEaHJM_PwYeSiBzQth67xPxkg29z",
+      "takenAt": "2025-10-26T15:12:57.082000+00:00",
+      "title": "Golden clouds at sunset",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipNfjNcFuDwtRXOMv7sBd8PI205STh5-UGsW-9yf",
+      "takenAt": "2025-10-17T15:42:25.836000+00:00",
+      "title": "Silhouettes against the last light",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipMAT6PILEwUlt6d2bNke_TchqY2WYbQRymGlHK7",
+      "takenAt": "2025-08-25T15:54:33.148000+00:00",
+      "title": "Blue-hour tree silhouette",
+      "width": 1052,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipOknGJ130L6sbupOCCpnovybOTZjr4-gJXLkYRa",
+      "takenAt": "2025-08-15T11:58:07.133000+00:00",
+      "title": "Portrait by the railing",
+      "width": 1280,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMjkbI9RaoP6ykDB9HqHsvuJX5kWzyuZ1e3HWQV",
+      "takenAt": "2025-08-14T15:17:05.699000+00:00",
+      "title": "Sunlight breaking through clouds",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipOunR_BNuCk9EDVPltBJ4S5MClsqgB4HOs-p8_2",
+      "takenAt": "2025-08-14T14:45:40+00:00",
+      "title": "Portrait beneath the trees",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMQZTae6osDTNwCYenptN-UIdjWTWlKuTh_QbWN",
+      "takenAt": "2025-07-30T10:24:14.878000+00:00",
+      "title": "Standing by the garden railing",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMUs69_aoJBIxfNDGpQvc37UphPPb4Awh_hblQk",
+      "takenAt": "2025-07-21T10:26:23.315000+00:00",
+      "title": "A bird beside the courtyard",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipNTRn7jBr96DK75354iwgkVz5TqMpHvplUCRDK1",
+      "takenAt": "2025-05-30T15:16:17+00:00",
+      "title": "Cloudscape in evening light",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipN9cLjmtSEJEVEjUgPGgazqtAUfUBa_QVl5cSxT",
+      "takenAt": "2025-05-16T14:48:23.262000+00:00",
+      "title": "Golden meadow beneath blue skies",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipN_l2CUVO2scRsFI3Z93Zy6bQbadfx4c-izIKLi",
+      "takenAt": "2025-05-05T15:46:26.723000+00:00",
+      "title": "Evening tones",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipPfmp2VnHnwenR0ko3zBNrPhItFk9xmrHnzm5kx",
+      "takenAt": "2025-04-26T15:09:43.100000+00:00",
+      "title": "The sky before nightfall",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipNLG8qQ6AomE3mRCfXajpCiqdb5YH7gxy_7ZTuA",
+      "takenAt": "2025-03-25T15:19:16.846000+00:00",
+      "title": "Dramatic clouds over the horizon",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipN6HE8hQRvUlh2wqo0pHiJSLH-5BetQhen8fgw9",
+      "takenAt": "2025-02-22T15:39:33.067000+00:00",
+      "title": "The setting sun",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipP56hIDoKxYjjUoos8BLRgw8d5gjDS_dlQEetRL",
+      "takenAt": "2025-02-19T15:40:05.335000+00:00",
+      "title": "Last glow at dusk",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipPJCEgW6eo-0oED17egq1m1xDpPNkDtgFH-UBda",
+      "takenAt": "2024-11-21T05:17:40.055000+00:00",
+      "title": "View beneath the canopy",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipONh_JAPfKstGzxHRK57xLogdyQ3vwiCsZH1BCz",
+      "takenAt": "2024-11-14T09:10:15.741000+00:00",
+      "title": "A small bird on the ground",
+      "width": 901,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipP-G8r84xZjQ2Xua_L0rZZ7lxKF3kzk2E-rYTJA",
+      "takenAt": "2024-10-07T12:09:34.122000+00:00",
+      "title": "A wasp up close",
+      "width": 1600,
+      "height": 1231
+    },
+    {
+      "photoId": "AF1QipMCUc9kh2A3OsATYXjFkb1cBTBBIdSag25OQtc6",
+      "takenAt": "2024-09-09T12:45:45.391000+00:00",
+      "title": "Bird in a garden clearing",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipMll0VQoUFVopVWYpY92l-XmYPgkDH0_kGeAnNE",
+      "takenAt": "2024-08-25T15:09:03.165000+00:00",
+      "title": "Sunset over the trees",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipPpwZinzWwLJSVFyCn55rOBsmpwpu0Df2si-UUE",
+      "takenAt": "2024-08-25T15:08:41.252000+00:00",
+      "title": "A muted evening skyline",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipNrWmPRknGaVyy8jIkk-phEvdR6z_T1J5PqNhtd",
+      "takenAt": "2024-05-28T14:21:56.440000+00:00",
+      "title": "A colourful figure on campus",
+      "width": 1269,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipOJb2dzr9QdG0ehVCZSvENGgOKGYQXsLk0FdMdF",
+      "takenAt": "2024-05-12T15:05:52.490000+00:00",
+      "title": "Cat on the paving stones",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipMgmuS45v2TIflNB2spyZIA6cEr1Ohob06tSDfw",
+      "takenAt": "2023-09-03T15:36:38+00:00",
+      "title": "Sunlight through a tree",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "photoId": "AF1QipPzx5jyCHIQUiaaO1Xg-5X2ZJVZxX5s0EnoJcaw",
+      "takenAt": "2023-08-28T18:03:09+00:00",
+      "title": "Silhouettes under warm light",
+      "width": 720,
+      "height": 499
+    },
+    {
+      "photoId": "AF1QipP9aII8xnnSftOI_EgUquv86j5sZE_WEdxcv3-1",
+      "takenAt": "2023-04-20T10:53:28+00:00",
+      "title": "Industrial conveyor against the sky",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipMB3AF0072o293mxc6DOZajd43Y63dYD2gg1BFY",
+      "takenAt": "2023-04-20T10:53:25+00:00",
+      "title": "Boom reclaimer beneath clouds",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipP57gV1ooNytbsCAkDPh6kI_TsG3Cz37DJd3QFw",
+      "takenAt": "2023-03-06T18:52:32+00:00",
+      "title": "Two friends together",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "photoId": "AF1QipPvC9fiC1jqXjf4ypATcvIX40C8NRFrtJhUriNh",
+      "takenAt": "2022-11-30T19:06:59+00:00",
+      "title": "Portrait among the rocks",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipOeS-cVbEPqKX1xyawBAKnqMFBC41vMhc0t5LUA",
+      "takenAt": "2022-11-30T17:46:36+00:00",
+      "title": "Open horizon at sunset",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipMCegvfXvjQ7WjQ8vQcfmx5ff_LoHu89btEXnxB",
+      "takenAt": "2022-05-08T15:53:07+00:00",
+      "title": "Fading blue light",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipPKtnvrDo1kNlNlRN10vmfxQJjP30soSWpuoTOJ",
+      "takenAt": "2022-05-06T03:06:38+00:00",
+      "title": "Power lines at dusk",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipP9dMEW2Yxzijaf6TvTWG7acILMTmfca1E7P7kC",
+      "takenAt": "2022-05-01T19:50:09+00:00",
+      "title": "Clouds in the blue hour",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipNnwNTRp9LAA5tC-fmflntA2csqpd9uUPpgqDfo",
+      "takenAt": "2022-05-01T19:50:01+00:00",
+      "title": "Pastel evening sky",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipMtfbha71XJJq-YLQm4maXHOOwyBegesRUZ95YX",
+      "takenAt": "2022-05-01T19:50:00+00:00",
+      "title": "Silhouette against the horizon",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "photoId": "AF1QipNSjadzEkoukvyWeT_NFPwxDvQCzxv7SmqajjvX",
+      "takenAt": "2022-05-01T19:49:59+00:00",
+      "title": "Deep blue evening clouds",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "photoId": "AF1QipPecur--O67OTR3FxswxdiyYpzr2-4IhqxSfRUN",
+      "takenAt": "2022-02-05T11:12:33+00:00",
+      "title": "Antelope beneath the trees",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipPPJHCQwiwZxJU8WNAOX2fino4kPWORx9Zvm8dz",
+      "takenAt": "2022-02-05T11:11:55+00:00",
+      "title": "Animals in the grassland",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "photoId": "AF1QipP9YV5svaj1p0X4pNcy5-_067GdSSgRIUqkvRUJ",
+      "takenAt": "2022-02-04T17:52:49+00:00",
+      "title": "Zebras in the wild",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "curatedMatches": {
+    "20241007_150933.jpg": {
+      "photoId": "AF1QipP-G8r84xZjQ2Xua_L0rZZ7lxKF3kzk2E-rYTJA",
+      "takenAt": "2024-10-07T12:09:34.122000+00:00"
+    },
+    "IMG-20230420-WA0006.jpg": {
+      "photoId": "AF1QipMB3AF0072o293mxc6DOZajd43Y63dYD2gg1BFY",
+      "takenAt": "2023-04-20T10:53:25+00:00"
+    },
+    "PSX_20250825_203322_1.jpg": {
+      "photoId": "AF1QipMAT6PILEwUlt6d2bNke_TchqY2WYbQRymGlHK7",
+      "takenAt": "2025-08-25T15:54:33.148000+00:00"
+    },
+    "20241121_081739~2.jpg": {
+      "photoId": "AF1QipPJCEgW6eo-0oED17egq1m1xDpPNkDtgFH-UBda",
+      "takenAt": "2024-11-21T05:17:40.055000+00:00"
+    },
+    "20250505_184626.jpg": {
+      "photoId": "AF1QipN_l2CUVO2scRsFI3Z93Zy6bQbadfx4c-izIKLi",
+      "takenAt": "2025-05-05T15:46:26.723000+00:00"
+    },
+    "20260615_095831.jpg": {
+      "photoId": "AF1QipMkbCs5bZ_bxOM3C1TkN36E3lOrsKvU8e4Keers",
+      "takenAt": "2026-06-15T06:58:31.502000+00:00"
+    },
+    "20250530_181616-EFFECTS.jpg": {
+      "photoId": "AF1QipNTRn7jBr96DK75354iwgkVz5TqMpHvplUCRDK1",
+      "takenAt": "2025-05-30T15:16:17+00:00"
+    },
+    "IMG-20230420-WA0007.jpg": {
+      "photoId": "AF1QipP9aII8xnnSftOI_EgUquv86j5sZE_WEdxcv3-1",
+      "takenAt": "2023-04-20T10:53:28+00:00"
+    }
+  }
+}
