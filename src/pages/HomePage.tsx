@@ -25,7 +25,7 @@ export default function HomePage() {
           <p className="text-xl sm:text-2xl text-primary-foreground mt-4 font-medium">Design-led websites. Considered visuals.</p>
           <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I build accessible front-end experiences and create graphic design that gives brands a clear visual voice. Photography brings an eye for light, composition and detail to my work.</p>
           <div className="mt-7 flex flex-wrap gap-4">
-            <Button variant="hero" size="lg" asChild><Link to="/projects">See my work <ArrowRight className="h-4 w-4" /></Link></Button>
+            <Button variant="hero" size="lg" asChild><Link to="/projects">See my work </Button>
             <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Get in touch</Link></Button>
           </div>
         </div>
