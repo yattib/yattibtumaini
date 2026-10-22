@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Monitor, Palette, Camera, Clapperboard, GitBranch } from "lucide-react";
+import { Monitor, Palette, Camera, Clapperboard, GitBranch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp, StaggerContainer, StaggerItem, CardHover } from "@/components/MotionWrappers";
 import { Page, ContactCta } from "@/components/PageBits";
@@ -63,7 +63,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex flex-wrap gap-4 mt-5 text-sm font-medium">
                       <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center text-primary hover:underline underline-offset-4">
-                        {p.linkLabel} <ExternalLink className="ml-1 h-3 w-3" />
+                        {p.linkLabel}
                       </a>
                       <Link to="/projects" className="text-muted-foreground hover:text-primary">Project details</Link>
                     </div>
@@ -121,7 +121,6 @@ export default function HomePage() {
                       </div>
                       <p className="text-foreground font-medium group-hover:text-primary transition-colors">{post.title}</p>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />
                   </CardHover>
                 </Link>
               </StaggerItem>

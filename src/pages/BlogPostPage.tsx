@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Linkedin, Link2 } from "lucide-react";
+import { Linkedin, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
@@ -15,7 +15,7 @@ export default function BlogPostPage() {
       <div className="min-h-[60vh] flex items-center justify-center text-center">
         <div>
           <h1 className="text-2xl font-bold text-foreground mb-4">Article not found</h1>
-          <Button asChild><Link to="/blog"><ArrowLeft className="mr-2 h-4 w-4" /> Back to blog</Link></Button>
+          <Button asChild><Link to="/blog">Back to blog</Link></Button>
         </div>
       </div>
     );
@@ -29,7 +29,7 @@ export default function BlogPostPage() {
       <section className="bg-hero py-16 lg:py-20">
         <div className="container mx-auto px-4 max-w-3xl">
           <Link to="/blog" className="inline-flex items-center text-primary-foreground/70 hover:text-primary-foreground text-sm mb-4 transition-colors">
-            <ArrowLeft className="mr-1 h-4 w-4" /> All articles
+            All articles
           </Link>
           <div className="flex items-center gap-3 mb-4 text-sm">
             <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/25 text-primary-foreground">{post.category}</span>
