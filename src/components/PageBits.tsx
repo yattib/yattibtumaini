@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { profile } from "@/data/site";
@@ -38,7 +38,7 @@ export function ContactCta() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button variant="hero-outline" size="lg" asChild>
-                <Link to="/contact">Send a message <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/contact">Send a message</Link>
               </Button>
               <Button variant="hero-outline" size="lg" asChild>
                 <a href={`mailto:${profile.email}`}><Mail className="mr-2 h-4 w-4" /> Email me</a>
