@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GalleryItem } from "@/data/media";
@@ -8,14 +9,22 @@ import { GalleryItem } from "@/data/media";
  * columns, no cards, no captions, no hover animation. Clicking an image
  * opens a lightbox with prev/next navigation.
  */
-export function PortfolioGallery({ items }: { items: GalleryItem[]; kind?: "design" | "photo" }) {
+export function PortfolioGallery({ items, moreHref }: { items: GalleryItem[]; kind?: "design" | "photo"; moreHref?: string }) {
   const [selected, setSelected] = useState<number | null>(null);
   const current = selected === null ? undefined : items[selected];
   const move = (step: number) => setSelected((index) => index === null ? null : (index + step + items.length) % items.length);
   return (
     <>
-      <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 [&>button]:mb-3">
+      <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 [&>*]:mb-3">
         {items.map((item, index) => (
+          moreHref && index === items.length - 1 ? (
+            <Link key={item.photoId ?? item.image} to={moreHref} className="relative block break-inside-avoid overflow-hidden rounded-md" aria-label="Show more photographs">
+              <img src={item.image} alt={item.title} width={item.width} height={item.height} loading="lazy" className="w-full h-auto block" />
+              <span className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
+                <span className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Show more</span>
+              </span>
+            </Link>
+          ) : (
           <Button
             key={item.photoId ?? item.image}
             variant="ghost"
@@ -26,6 +35,7 @@ export function PortfolioGallery({ items }: { items: GalleryItem[]; kind?: "desi
           >
             <img src={item.image} alt={item.title} width={item.width} height={item.height} loading="lazy" className="w-full h-auto block" />
           </Button>
+          )
         ))}
       </div>
       <Dialog open={current !== undefined} onOpenChange={(open) => { if (!open) setSelected(null); }}>

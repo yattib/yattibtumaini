@@ -11,3 +11,6 @@
 - [x] Remove arrows from buttons and restore the homepage.
 - [x] Link the uploaded CV PDF and identify the three websites as internship projects.
 - [x] Remove Web application from contact services and verify the changes.
+- [ ] Remove Blog from the homepage, navigation, routes and sitemap.
+- [ ] Refresh the changed album, deduplicate and preserve newest-first ordering.
+- [ ] Make Work photo previews clickable and verify both galleries.
