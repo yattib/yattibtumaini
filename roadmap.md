@@ -8,3 +8,6 @@
 - [x] Re-extract the updated album and remove duplicates across the photo collection.
 - [x] Sort photos newest first using available source dates and update Work previews.
 - [x] Run photo rules tests and verify both galleries and lightbox.
+- [x] Remove arrows from buttons and restore the homepage.
+- [x] Link the uploaded CV PDF and identify the three websites as internship projects.
+- [x] Remove Web application from contact services and verify the changes.

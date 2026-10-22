@@ -1,4 +1,4 @@
-export const needs = ["Website", "Web application", "Dashboard", "Graphic design", "Photography", "Something else"];
+export const needs = ["Website", "Dashboard", "Graphic design", "Photography", "Something else"];
 export const budgets = ["Prefer to discuss", "Under $100", "$100 – $250", "$250 – $600", "$600+"];
 export type ContactEnquiry = { name: string; email: string; need: string; budget: string; message: string };
 export function isEnquiryValid(form: ContactEnquiry) {

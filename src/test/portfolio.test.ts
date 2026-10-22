@@ -9,6 +9,10 @@ describe("Portfolio requirements", () => {
     expect(isEnquiryValid({ ...enquiry, need: "" })).toBe(false);
     expect(isEnquiryValid(enquiry)).toBe(true);
   });
+  it("does not accept Web application as a contact service", () => {
+    expect(isEnquiryValid({ ...enquiry, need: "Web application" })).toBe(false);
+    expect(enquiryErrors({ ...enquiry, need: "Web application" }).need).toBeDefined();
+  });
   it("directs enquiries to the user's specified email", () => {
     expect(enquiryMailto(enquiry, profile.email)).toMatch(/^mailto:tumainiyattib@gmail\.com\?/);
   });

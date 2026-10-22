@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GalleryItem } from "@/data/media";
@@ -35,9 +34,9 @@ export function PortfolioGallery({ items }: { items: GalleryItem[]; kind?: "desi
           <DialogDescription>{current?.caption}</DialogDescription>
           {current && <img src={current.image} alt={current.title} className="w-full h-[60vh] object-contain" />}
           <div className="flex items-center justify-between">
-            <Button variant="outline" size="icon" onClick={() => move(-1)} aria-label="Previous image"><ArrowLeft /></Button>
+            <Button variant="outline" onClick={() => move(-1)} aria-label="Previous image">Previous</Button>
             <span className="text-sm text-muted-foreground">{selected === null ? 0 : selected + 1} / {items.length}</span>
-            <Button variant="outline" size="icon" onClick={() => move(1)} aria-label="Next image"><ArrowRight /></Button>
+            <Button variant="outline" onClick={() => move(1)} aria-label="Next image">Next</Button>
           </div>
         </DialogContent>
       </Dialog>

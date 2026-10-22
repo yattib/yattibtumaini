@@ -1,4 +1,4 @@
-import { ExternalLink, ArrowRight, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
                   <div className="flex flex-wrap gap-2 mb-6">
                     {p.stack.map((s) => <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary font-mono-data">{s}</span>)}
                   </div>
-                  <Button asChild><a href={p.url} target="_blank" rel="noreferrer">{p.linkLabel} <ExternalLink className="ml-2 h-4 w-4" /></a></Button>
+                  <Button asChild><a href={p.url} target="_blank" rel="noreferrer">{p.linkLabel}</a></Button>
                 </div>
               </article>
             </FadeUp>
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
             {featuredPhotos[7] && <Link to="/photography" className="relative block break-inside-avoid overflow-hidden rounded-md group" aria-label="Show more photographs">
               <img src={featuredPhotos[7].image} alt={featuredPhotos[7].title} loading="lazy" className="w-full h-auto block" />
               <span className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
-                <span className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Show more <ArrowRight className="h-4 w-4" /></span>
+                <span className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Show more</span>
               </span>
             </Link>}
           </div>

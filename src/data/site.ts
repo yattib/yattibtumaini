@@ -14,7 +14,7 @@ export const profile = {
   languages: ["English – fluent", "Swahili – native", "French – intermediate"],
 };
 
-export const practiceNote = "Concept / practice project — not the actual company's official website.";
+export const practiceNote = "Created during my internship at RichlyRich Limited — a concept / practice project, not the actual company's official website.";
 export const experience = {
   company: "RichlyRich Limited",
   role: "Front-end development & graphic design intern",

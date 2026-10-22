@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { StaggerContainer, StaggerItem, CardHover } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { posts } from "@/data/posts";
@@ -20,7 +19,7 @@ export default function BlogPage() {
                   </div>
                   <h2 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{post.title}</h2>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">{post.excerpt}</p>
-                  <span className="inline-flex items-center text-primary text-sm font-medium mt-4">Read article <ArrowRight className="ml-1 h-3 w-3" /></span>
+                  <span className="inline-flex items-center text-primary text-sm font-medium mt-4">Read article</span>
                 </CardHover>
               </Link>
             </StaggerItem>
