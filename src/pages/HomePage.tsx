@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { FadeUp, StaggerContainer, StaggerItem, CardHover } from "@/components/MotionWrappers";
 import { Page, ContactCta } from "@/components/PageBits";
 import { projects, skills, practiceNote } from "@/data/site";
-import { posts } from "@/data/posts";
 import { heroMedia } from "@/data/media";
 
 const skillIcons = [Monitor, Palette, Camera, Clapperboard, GitBranch];
@@ -97,34 +96,6 @@ export default function HomePage() {
                 </StaggerItem>
               );
             })}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <FadeUp>
-            <div className="flex items-center justify-between mb-10">
-              <h2 className="text-3xl font-bold text-foreground">From the blog</h2>
-              <Button variant="outline" asChild><Link to="/blog">All articles</Link></Button>
-            </div>
-          </FadeUp>
-          <StaggerContainer className="space-y-4">
-            {posts.map((post) => (
-              <StaggerItem key={post.slug}>
-                <Link to={`/blog/${post.slug}`} className="block group">
-                  <CardHover className="bg-card rounded-lg p-5 shadow-card hover:shadow-card-hover transition-shadow flex items-start gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">{post.category}</span>
-                        <span className="text-xs text-muted-foreground font-mono-data">{post.date}</span>
-                      </div>
-                      <p className="text-foreground font-medium group-hover:text-primary transition-colors">{post.title}</p>
-                    </div>
-                  </CardHover>
-                </Link>
-              </StaggerItem>
-            ))}
           </StaggerContainer>
         </div>
       </section>

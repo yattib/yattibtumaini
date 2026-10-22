@@ -11,7 +11,6 @@ const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Work", path: "/projects" },
-  { label: "Blog", path: "/blog" },
   { label: "CV", path: "/cv" },
   { label: "Contact", path: "/contact" },
 ];
