@@ -23,7 +23,7 @@ export default function HomePage() {
           </div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight max-w-3xl">Yattib Tumaini</motion.h1>
           <p className="text-xl sm:text-2xl text-primary-foreground mt-4 font-medium">Design-led websites. Considered visuals.</p>
-          <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I build accessible front-end experiences and create graphic design that gives brands a clear visual voice. Photography brings an eye for light, composition and detail to my work.</p>
+          <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I help brands stand out with accessible, thoughtfully built websites and clear, consistent visual design. A photographer's eye for composition and detail shapes every project.</p>
           <div className="mt-7 flex flex-wrap gap-4">
             <Button variant="hero" size="lg" asChild><Link to="/projects">See my work</Link></Button>
             <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Get in touch</Link></Button>
