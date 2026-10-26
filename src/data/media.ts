@@ -17,8 +17,8 @@ const photoUrls = {
 
 const campaignUrls = {
   c0_0: "images/mwewe/12022026.1.jpg",
-  c0_1: "images/mwewe/10022026.jpg",
-  c0_2: "images/mwewe/06022026.jpg",
+  c0_1: "images/mwewe/060222026.jpg",
+  c0_2: "images/mwewe/10022026.jpg",
   c0_3: "images/mwewe/04022026.jpg",
   c0_4: "images/mwewe/30012026.jpg",
   c0_5: "images/mwewe/28012026.1.jpg",
@@ -30,9 +30,9 @@ const campaignUrls = {
   c1_3: "images/pinpoint/12022026.jpg",
   c1_4: "images/pinpoint/28012026.jpg",
   c1_5: "images/pinpoint/27012026-2.jpg",
-  c1_6: "images/pinpoint/1002026.jpg",
+  c1_6: "images/pinpoint/10022026.jpg",
   c2_0: "images/trinitas/28012026.jpg",
-  c2_1: "images/trinitas/27012026-2.jpg",
+  c2_1: "images/trinitas/27012026.jpg",
   c2_2: "images/trinitas/10022026.jpg",
   c2_3: "images/trinitas/06022026.jpg",
 };
