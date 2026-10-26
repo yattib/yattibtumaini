@@ -50,7 +50,7 @@ export default function HomePage() {
               <StaggerItem key={p.name}>
                 <CardHover className="bg-card rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-shadow h-full flex flex-col group">
                   <a href={p.url} target="_blank" rel="noreferrer" className="aspect-video overflow-hidden block">
-                    <img src="/images/more/lee-campbell-DtDlVpy-vvQ-unsplash.jpg" alt={p.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </a>
                   <div className="p-6 flex flex-col flex-1">
                     <p className="text-xs font-medium text-primary mb-1">{p.type}</p>
