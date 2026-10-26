@@ -30,7 +30,7 @@ const campaignUrls = {
   c1_3: "images/pinpoint/12022026.jpg",
   c1_4: "images/pinpoint/28012026.jpg",
   c1_5: "images/pinpoint/27012026-2.jpg",
-  c1_6: "images/pinpoint/10022026.jpg",
+  c1_6: "images/pinpoint/10022026-2.jpg",
   c2_0: "images/trinitas/28012026.jpg",
   c2_1: "images/trinitas/27012026.jpg",
   c2_2: "images/trinitas/10022026.jpg",
