@@ -83,7 +83,7 @@ export const projects = [
     type: "Interior design portfolio",
     url: "https://yattib.github.io/freedrop/",
     linkLabel: "View live site",
-    image: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800",
+    image: "https://yattib.github.io/freedrop/images/modern-hotel-room-with-illuminated-pictures.jpg",
     summary: "A project gallery, services and client testimonials with smooth animations and clear navigation.",
     description:
       "A portfolio website for an interior designer. It presents design projects, services and client testimonials, with smooth animations and navigation that keeps the work front and centre.",
