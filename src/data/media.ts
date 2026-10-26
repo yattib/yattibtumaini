@@ -16,14 +16,14 @@ const photoUrls = {
 };
 
 const campaignUrls = {
-  c0_0: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
-  c0_1: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
-  c0_2: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
-  c0_3: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
-  c0_4: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
-  c0_5: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",
-  c0_6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
-  c0_7: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  c0_0: "images/mwewe/12022026.1.jpg",
+  c0_1: "images/mwewe/12022026.1.jpg",
+  c0_2: "images/mwewe/12022026.1.jpg",
+  c0_3: "images/mwewe/12022026.1.jpg",
+  c0_4: "images/mwewe/12022026.1.jpg",
+  c0_5: "images/mwewe/12022026.1.jpg",
+  c0_6: "images/mwewe/12022026.1.jpg",
+  c0_7: "images/mwewe/12022026.1.jpg",
   c1_0: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
   c1_1: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
   c1_2: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
