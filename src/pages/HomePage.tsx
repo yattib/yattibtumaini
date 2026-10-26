@@ -13,11 +13,11 @@ export default function HomePage() {
   return (
     <Page>
       <section className="relative home-hero flex items-center overflow-hidden">
-        <img src={public/images/more/lee-campbell-DtDlVpy-vvQ-unsplash.jpg} alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
+        <img src="/images/more/lee-campbell-DtDlVpy-vvQ-unsplash.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 hero-scrim" />
         <div className="container mx-auto px-4 relative z-10 py-12 lg:py-20">
           <div className="flex items-center gap-5 mb-6">
-            <img src={public/images/more/20251030_193116.jpg} alt="Yattib Tumaini" className="hero-portrait w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white/20 shadow-lg" />
+            <img src="/images/more/20251030_193116.jpg" alt="Yattib Tumaini" className="hero-portrait w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white/20 shadow-lg" />
             <div><p className="text-primary-foreground/80 text-sm">Nairobi, Kenya</p><p className="text-primary-foreground font-medium mt-1">Front-end developer & graphic designer</p></div>
           </div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight">
