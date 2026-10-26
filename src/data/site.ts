@@ -35,7 +35,7 @@ export const projects = [
     type: "Personal portfolio",
     url: "/",
     linkLabel: "View portfolio",
-    image: heroMedia.desk,
+    image: "/images/more/lee-campbell-DtDlVpy-vvQ-unsplash.jpg",
     summary: "My personal portfolio bringing front-end projects, graphic design and photography together.",
     description: "This website showcases my front-end projects, agency campaign designs and personal photography, with a unified Work page and light and dark themes.",
     details: [
