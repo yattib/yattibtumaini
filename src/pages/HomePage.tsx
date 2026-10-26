@@ -17,12 +17,14 @@ export default function HomePage() {
         <div className="absolute inset-0 hero-scrim" />
         <div className="container mx-auto px-4 relative z-10 py-12 lg:py-20">
           <div className="flex items-center gap-5 mb-6">
-            <img src={yattib/yattibtumaini/blob/main/src/assets/04022026.jpg.asset.json} alt="Yattib Tumaini" className="hero-portrait w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-primary-foreground/50" />
+            <img src={heroMedia.portrait} alt="Yattib Tumaini" className="hero-portrait w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white/20 shadow-lg" />
             <div><p className="text-primary-foreground/80 text-sm">Nairobi, Kenya</p><p className="text-primary-foreground font-medium mt-1">Front-end developer & graphic designer</p></div>
           </div>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight max-w-3xl">Yattib Tumaini</motion.h1>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight">
+            Making digital experiences feel personal.
+          </motion.h1>
           <p className="text-xl sm:text-2xl text-primary-foreground mt-4 font-medium">Design-led websites. Considered visuals.</p>
-          <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I help brands stand out with accessible, thoughtfully built websites and clear, consistent visual design. A photographer's eye for composition and detail shapes every project.</p>
+          <p className="mt-5 text-base sm:text-lg text-primary-foreground/85 leading-relaxed max-w-xl">I help brands stand out with accessible, thoughtfully built websites and clear, consistent visual systems.</p>
           <div className="mt-7 flex flex-wrap gap-4">
             <Button variant="hero" size="lg" asChild><Link to="/projects">See my work</Link></Button>
             <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Get in touch</Link></Button>
