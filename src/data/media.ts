@@ -17,7 +17,7 @@ const photoUrls = {
 
 const campaignUrls = {
   c0_0: "images/mwewe/12022026.1.jpg",
-  c0_1: "images/mwewe/060222026.jpg",
+  c0_1: "images/mwewe/06022026.jpg",
   c0_2: "images/mwewe/10022026.jpg",
   c0_3: "images/mwewe/04022026.jpg",
   c0_4: "images/mwewe/30012026.jpg",
@@ -57,29 +57,29 @@ export const photography: GalleryItem[] = [
 
 export const designCampaigns = [
   { company: "Mwewe Cleaning & Fumigation Services", items: [
-    { title: "Carpet transformation", caption: "Social media campaign design", image: campaignUrls.c0_0 },
-    { title: "Fresh spaces", caption: "Social media campaign design", image: campaignUrls.c0_1 },
-    { title: "Air freshener spotlight", caption: "Social media campaign design", image: campaignUrls.c0_2 },
-    { title: "Office cleaning", caption: "Social media campaign design", image: campaignUrls.c0_3 },
+    { title: "Fresh spaces", caption: "Social media campaign design", image: campaignUrls.c0_0 },
+    { title: "After the party", caption: "Social media campaign design", image: campaignUrls.c0_1 },
+    { title: "Carpet transformation", caption: "Social media campaign design", image: campaignUrls.c0_2 },
+    { title: "Post-construction cleaning", caption: "Social media campaign design", image: campaignUrls.c0_3 },
     { title: "Cockroach control", caption: "Social media campaign design", image: campaignUrls.c0_4 },
-    { title: "Window cleaning", caption: "Social media campaign design", image: campaignUrls.c0_5 },
-    { title: "Post-construction cleaning", caption: "Social media campaign design", image: campaignUrls.c0_6 },
-    { title: "After the party", caption: "Social media campaign design", image: campaignUrls.c0_7 },
+    { title: "Air freshener spotlight", caption: "Social media campaign design", image: campaignUrls.c0_5 },
+    { title: "Office cleaning", caption: "Social media campaign design", image: campaignUrls.c0_6 },
+    { title: "Window cleaning", caption: "Social media campaign design", image: campaignUrls.c0_7 },
   ] },
   { company: "PinPoint Hygiene Services Ltd", items: [
-    { title: "Event essentials", caption: "Social media campaign design", image: campaignUrls.c1_0 },
-    { title: "Ant control", caption: "Social media campaign design", image: campaignUrls.c1_1 },
-    { title: "Wedding restroom services", caption: "Social media campaign design", image: campaignUrls.c1_2 },
-    { title: "From stain to sparkle", caption: "Social media campaign design", image: campaignUrls.c1_3 },
-    { title: "A fresh start", caption: "Social media campaign design", image: campaignUrls.c1_4 },
-    { title: "Carpet care", caption: "Social media campaign design", image: campaignUrls.c1_5 },
-    { title: "No pests, no stress", caption: "Social media campaign design", image: campaignUrls.c1_6 },
+    { title: "A fresh start", caption: "Social media campaign design", image: campaignUrls.c1_0 },
+    { title: "Wedding restroom services", caption: "Social media campaign design", image: campaignUrls.c1_1 },
+    { title: "From stain to sparkle", caption: "Social media campaign design", image: campaignUrls.c1_2 },
+    { title: "Event essentials", caption: "Social media campaign design", image: campaignUrls.c1_3 },
+    { title: "Carpet care", caption: "Social media campaign design", image: campaignUrls.c1_4 },
+    { title: "No pests, no stress", caption: "Social media campaign design", image: campaignUrls.c1_5 },
+    { title: "Ant control", caption: "Social media campaign design", image: campaignUrls.c1_6 },
   ] },
   { company: "Trinitas International School", items: [
-    { title: "Enjoy your weekend", caption: "Social media campaign design", image: campaignUrls.c2_0 },
-    { title: "Play, learn, grow", caption: "Social media campaign design", image: campaignUrls.c2_1 },
-    { title: "Confidence beyond academics", caption: "Social media campaign design", image: campaignUrls.c2_2 },
-    { title: "Developing STEM skills", caption: "Social media campaign design", image: campaignUrls.c2_3 },
+    { title: "Developing STEM skills", caption: "Social media campaign design", image: campaignUrls.c2_0 },
+    { title: "Confidence beyond academics", caption: "Social media campaign design", image: campaignUrls.c2_1 },
+    { title: "Play, learn, grow", caption: "Social media campaign design", image: campaignUrls.c2_2 },
+    { title: "Enjoy your weekend", caption: "Social media campaign design", image: campaignUrls.c2_3 },
   ] },
 ];
 
