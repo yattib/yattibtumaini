@@ -1,99 +1,90 @@
-import portrait from "@/assets/Image2.jpg.asset.json";
-import desk from "@/assets/lee-campbell-DtDlVpy-vvQ-unsplash.jpg.asset.json";
-import photoPortrait from "@/assets/PSX_20250815_153645.jpg.asset.json";
-import goldenHour from "@/assets/PSX_20250825_203322_1.jpg.asset.json";
-import canopy from "@/assets/20241121_081739~2.jpg.asset.json";
-import macro from "@/assets/20241007_150933.jpg.asset.json";
-import industrial from "@/assets/IMG-20230420-WA0006.jpg.asset.json";
-import photoEvening from "@/assets/20250505_184626.jpg.asset.json";
-import photoEffects from "@/assets/20250530_181616-EFFECTS.jpg.asset.json";
-import photoJuly from "@/assets/20250721_132620.jpg.asset.json";
-import photoJune from "@/assets/20260615_095831.jpg.asset.json";
-import photoWa7 from "@/assets/IMG-20230420-WA0007.jpg.asset.json";
-import photoTitle from "@/assets/Title.jpg.asset.json";
-import campaign0_0 from "@/assets/10022026.jpg.asset.json";
-import campaign0_1 from "@/assets/12022026.1.jpg.asset.json";
-import campaign0_2 from "@/assets/28012026.1.jpg.asset.json";
-import campaign0_3 from "@/assets/29012026.1.jpg.asset.json";
-import campaign0_4 from "@/assets/30012026.jpg.asset.json";
-import campaign0_5 from "@/assets/27012026.jpg.asset.json";
-import campaign0_6 from "@/assets/04022026.jpg.asset.json";
-import campaign0_7 from "@/assets/06022026.jpg.asset.json";
-import campaign1_0 from "@/assets/12022026.jpg.asset.json";
-import campaign1_1 from "@/assets/10022026-2.jpg.asset.json";
-import campaign1_2 from "@/assets/05022026.jpg.asset.json";
-import campaign1_3 from "@/assets/06022026.1.jpg.asset.json";
-import campaign1_4 from "@/assets/26012026.jpg.asset.json";
-import campaign1_5 from "@/assets/28012026.jpg.asset.json";
-import campaign1_6 from "@/assets/27012026-2.jpg.asset.json";
-import campaign2_0 from "@/assets/06022026-2.jpg.asset.json";
-import campaign2_1 from "@/assets/10022026-3.jpg.asset.json";
-import campaign2_2 from "@/assets/27012026-3.jpg.asset.json";
-import campaign2_3 from "@/assets/28012026-2.jpg.asset.json";
-import albumAssets from "@/assets/album-photos.assets.json";
-import photoImport from "@/data/photo-import.json";
-import { uniqueNewestPhotos } from "@/lib/photo-collection";
+const heroPortrait = "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80";
+const heroDesk = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80";
 
-export const heroMedia = { portrait: portrait.url, desk: desk.url };
-export const photographyAlbum = "https://photos.app.goo.gl/jwSsjLg1sp9NGRuAA";
+const photoUrls = {
+  portrait: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80",
+  goldenHour: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  canopy: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=80",
+  macro: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
+  industrial: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80",
+  evening: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  effects: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+  july: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",
+  june: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+  wa7: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80",
+  title: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
+};
+
+const campaignUrls = {
+  c0_0: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+  c0_1: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+  c0_2: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+  c0_3: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+  c0_4: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
+  c0_5: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",
+  c0_6: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+  c0_7: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  c1_0: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
+  c1_1: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+  c1_2: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
+  c1_3: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=80",
+  c1_4: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80",
+  c1_5: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+  c1_6: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80",
+  c2_0: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+  c2_1: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+  c2_2: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  c2_3: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",
+};
+
+export const heroMedia = { portrait: heroPortrait, desk: heroDesk };
+
 export type GalleryItem = { title: string; caption: string; image: string; photoId?: string; takenAt?: string; modifiedAt?: string; width?: number; height?: number };
+
 export const photography: GalleryItem[] = [
-  { title: "In the moment", caption: "Outdoor portrait · Nairobi", image: photoPortrait.url },
-  { title: "The last light", caption: "Golden-hour silhouettes", image: goldenHour.url },
-  { title: "Under the canopy", caption: "Light and greenery on campus", image: canopy.url },
-  { title: "Small worlds", caption: "A closer look at nature", image: macro.url },
-  { title: "Steel & sky", caption: "Industrial form under dramatic clouds", image: industrial.url },
-  { title: "Evening tones", caption: "Colour and calm at dusk", image: photoEvening.url },
-  { title: "In another light", caption: "Playing with effects and mood", image: photoEffects.url },
-  { title: "Open air", caption: "A quiet moment outdoors", image: photoJuly.url },
-  { title: "Still frame", caption: "Everyday scenes, seen slowly", image: photoJune.url },
-  { title: "Second take", caption: "Industrial form, revisited", image: photoWa7.url },
-  { title: "Title shot", caption: "A frame worth keeping", image: photoTitle.url },
+  { title: "In the moment", caption: "Outdoor portrait · Nairobi", image: photoUrls.portrait },
+  { title: "The last light", caption: "Golden-hour silhouettes", image: photoUrls.goldenHour },
+  { title: "Under the canopy", caption: "Light and greenery on campus", image: photoUrls.canopy },
+  { title: "Small worlds", caption: "A closer look at nature", image: photoUrls.macro },
+  { title: "Steel & sky", caption: "Industrial form under dramatic clouds", image: photoUrls.industrial },
+  { title: "Evening tones", caption: "Colour and calm at dusk", image: photoUrls.evening },
+  { title: "In another light", caption: "Playing with effects and mood", image: photoUrls.effects },
+  { title: "Open air", caption: "A quiet moment outdoors", image: photoUrls.july },
+  { title: "Still frame", caption: "Everyday scenes, seen slowly", image: photoUrls.june },
+  { title: "Second take", caption: "Industrial form, revisited", image: photoUrls.wa7 },
+  { title: "Title shot", caption: "A frame worth keeping", image: photoUrls.title },
 ];
+
 export const designCampaigns = [
   { company: "Mwewe Cleaning & Fumigation Services", items: [
-    { title: "Carpet transformation", caption: "Social media campaign design", image: campaign0_0.url },
-    { title: "Fresh spaces", caption: "Social media campaign design", image: campaign0_1.url },
-    { title: "Air freshener spotlight", caption: "Social media campaign design", image: campaign0_2.url },
-    { title: "Office cleaning", caption: "Social media campaign design", image: campaign0_3.url },
-    { title: "Cockroach control", caption: "Social media campaign design", image: campaign0_4.url },
-    { title: "Window cleaning", caption: "Social media campaign design", image: campaign0_5.url },
-    { title: "Post-construction cleaning", caption: "Social media campaign design", image: campaign0_6.url },
-    { title: "After the party", caption: "Social media campaign design", image: campaign0_7.url },
+    { title: "Carpet transformation", caption: "Social media campaign design", image: campaignUrls.c0_0 },
+    { title: "Fresh spaces", caption: "Social media campaign design", image: campaignUrls.c0_1 },
+    { title: "Air freshener spotlight", caption: "Social media campaign design", image: campaignUrls.c0_2 },
+    { title: "Office cleaning", caption: "Social media campaign design", image: campaignUrls.c0_3 },
+    { title: "Cockroach control", caption: "Social media campaign design", image: campaignUrls.c0_4 },
+    { title: "Window cleaning", caption: "Social media campaign design", image: campaignUrls.c0_5 },
+    { title: "Post-construction cleaning", caption: "Social media campaign design", image: campaignUrls.c0_6 },
+    { title: "After the party", caption: "Social media campaign design", image: campaignUrls.c0_7 },
   ] },
   { company: "PinPoint Hygiene Services Ltd", items: [
-    { title: "Event essentials", caption: "Social media campaign design", image: campaign1_0.url },
-    { title: "Ant control", caption: "Social media campaign design", image: campaign1_1.url },
-    { title: "Wedding restroom services", caption: "Social media campaign design", image: campaign1_2.url },
-    { title: "From stain to sparkle", caption: "Social media campaign design", image: campaign1_3.url },
-    { title: "A fresh start", caption: "Social media campaign design", image: campaign1_4.url },
-    { title: "Carpet care", caption: "Social media campaign design", image: campaign1_5.url },
-    { title: "No pests, no stress", caption: "Social media campaign design", image: campaign1_6.url },
+    { title: "Event essentials", caption: "Social media campaign design", image: campaignUrls.c1_0 },
+    { title: "Ant control", caption: "Social media campaign design", image: campaignUrls.c1_1 },
+    { title: "Wedding restroom services", caption: "Social media campaign design", image: campaignUrls.c1_2 },
+    { title: "From stain to sparkle", caption: "Social media campaign design", image: campaignUrls.c1_3 },
+    { title: "A fresh start", caption: "Social media campaign design", image: campaignUrls.c1_4 },
+    { title: "Carpet care", caption: "Social media campaign design", image: campaignUrls.c1_5 },
+    { title: "No pests, no stress", caption: "Social media campaign design", image: campaignUrls.c1_6 },
   ] },
   { company: "Trinitas International School", items: [
-    { title: "Enjoy your weekend", caption: "Social media campaign design", image: campaign2_0.url },
-    { title: "Play, learn, grow", caption: "Social media campaign design", image: campaign2_1.url },
-    { title: "Confidence beyond academics", caption: "Social media campaign design", image: campaign2_2.url },
-    { title: "Developing STEM skills", caption: "Social media campaign design", image: campaign2_3.url },
+    { title: "Enjoy your weekend", caption: "Social media campaign design", image: campaignUrls.c2_0 },
+    { title: "Play, learn, grow", caption: "Social media campaign design", image: campaignUrls.c2_1 },
+    { title: "Confidence beyond academics", caption: "Social media campaign design", image: campaignUrls.c2_2 },
+    { title: "Developing STEM skills", caption: "Social media campaign design", image: campaignUrls.c2_3 },
   ] },
 ];
 
-/** Source metadata is separate from asset registration dates. */
-export const albumPhotos = albumAssets.flatMap((asset, index) => {
-  const metadata = photoImport.photos[index];
-  if (!metadata) return [];
-  return [{ ...metadata, caption: "From the photography album", image: asset.url }];
-});
-const curatedAssets = [photoPortrait, goldenHour, canopy, macro, industrial, photoEvening, photoEffects, photoJuly, photoJune, photoWa7, photoTitle];
-const matches: Record<string, { photoId: string; takenAt: string }> = photoImport.curatedMatches;
-const curatedPhotos = photography.flatMap((photo, index) => {
-  const asset = curatedAssets[index];
-  if (!asset) return [];
-  const match = matches[asset.original_filename];
-  const date = asset.original_filename.match(/(?:PSX_)?(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/);
-  const takenAt = date ? `${date[1]}-${date[2]}-${date[3]}T${date[4]}:${date[5]}:${date[6]}+03:00` : undefined;
-  return [{ ...photo, photoId: match?.photoId ?? `curated:${asset.original_filename}`, takenAt: match?.takenAt ?? takenAt }];
-});
-/** Album versions take precedence; chat-only shots remain without duplicate copies. */
-export const allPhotos = uniqueNewestPhotos([...albumPhotos, ...curatedPhotos]);
-export const featuredPhotos = allPhotos.slice(0, 8);
+export const photographyAlbum = "https://www.instagram.com/yattib_tumaini/";
+
+export const albumPhotos: GalleryItem[] = [];
+export const allPhotos = photography;
+export const featuredPhotos = photography.slice(0, 8);
