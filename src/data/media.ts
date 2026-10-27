@@ -42,17 +42,7 @@ title: "images/photography/image%20(11).jpg",
 title: "images/photography/image%20(3).jpg",
 title: "images/photography/IMG-20220501-WA0017.jpg",
 title: "images/photography/IMG-20220501-WA0019.jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-title: "images/photography/image%20(19).jpg",
-  title: "images/photography/image%20(19).jpg",
+
 };
 
 const campaignUrls = {
