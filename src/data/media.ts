@@ -93,6 +93,7 @@ export const photography: GalleryItem[] = [
   { title: "Still frame", caption: "Everyday scenes, seen slowly", image: photoUrls.june },
   { title: "Second take", caption: "Industrial form, revisited", image: photoUrls.wa7 },
   { title: "Title shot", caption: "A frame worth keeping", image: photoUrls.title },
+  { title: "Title shot", caption: "A frame worth keeping", image: photoUrls.title },
 ];
 
 export const designCampaigns = [
