@@ -8,7 +8,7 @@ export const profile = {
   phone: "+254 116 608 948",
   phoneHref: "tel:+254116608948",
   github: "https://github.com/yattib",
-  instagram: "https://www.instagram.com/yattib_tumaini",
+  instagram: "https://www.instagram.com/yattib_",
   instagramHandle: "@yattib_tumaini",
   linkedin: "https://www.linkedin.com/in/yattib-tumaini-2ab8a42bb",
   languages: ["English – fluent", "Swahili – native", "French – intermediate"],
