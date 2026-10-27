@@ -9,10 +9,10 @@ const photoUrls = {
   industrial: "images/photography/image%20(35).jpg",
   evening: "images/photography/image%20(10).jpg",
   effects: "images/photography/image.jpg",
-  july: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",
-  june: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
-  wa7: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80",
-  title: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
+  july: "images/photography/image%20(24).jpg",
+  june: "images/photography/image%20(17).jpg",
+  wa7: "images/photography/image%20(13).jpg",
+  title: "images/photography/image%20(19).jpg",
 };
 
 const campaignUrls = {
