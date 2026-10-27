@@ -3,12 +3,12 @@ const heroDesk = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?a
 
 const photoUrls = {
   portrait: "images/photography/image%20(15).jpg",
-  goldenHour: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-  canopy: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=80",
-  macro: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
-  industrial: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80",
-  evening: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-  effects: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+  goldenHour: "images/photography/image%20(12).jpg",
+  canopy: "images/photography/PSX_20261022_141653.jpg",
+  macro: "images/photography/image%20(18).jpg",
+  industrial: "images/photography/image%20(35).jpg",
+  evening: "images/photography/image%20(10).jpg",
+  effects: "images/photography/image.jpg",
   july: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",
   june: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
   wa7: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80",
