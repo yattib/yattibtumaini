@@ -13,7 +13,7 @@ const photoUrls = {
   june: "images/photography/image%20(17).jpg",
   wa7: "images/photography/image%20(13).jpg",
   title: "images/photography/image%20(15).jpg",
-  title: "images/photography/image%20(19).jpg",
+  sunset: "images/photography/image%20(19).jpg",
   title: "images/photography/image%20(6).jpg",
   title: "images/photography/image%20(36).jpg",
   title: "images/photography/image%20(34).jpg",
@@ -93,7 +93,7 @@ export const photography: GalleryItem[] = [
   { title: "Still frame", caption: "Everyday scenes, seen slowly", image: photoUrls.june },
   { title: "Second take", caption: "Industrial form, revisited", image: photoUrls.wa7 },
   { title: "Title shot", caption: "A frame worth keeping", image: photoUrls.title },
-  { title: "Title shot", caption: "A frame worth keeping", image: photoUrls.title },
+  { title: "beauiful sky", caption: "A frame worth keeping", image: photoUrls.sunset },
 ];
 
 export const designCampaigns = [
