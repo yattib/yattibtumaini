@@ -12,7 +12,7 @@ const photoUrls = {
   july: "images/photography/image%20(24).jpg",
   june: "images/photography/image%20(17).jpg",
   wa7: "images/photography/image%20(13).jpg",
-  title: "images/photography/image%20(15).jpg",
+  title: "images/photography/image%20(16).jpg",
   sunset: "images/photography/image%20(19).jpg",
   title: "images/photography/image%20(6).jpg",
   title: "images/photography/image%20(36).jpg",
