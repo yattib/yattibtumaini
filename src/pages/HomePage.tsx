@@ -51,7 +51,7 @@ export default function HomePage() {
           </FadeUp>
 
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. Website (Featured Anchor - Spans 2 Columns, Stacked Vertical) */}
+                        {/* 1. Website (Featured Anchor - Spans 2 Columns, Stacked Vertical) */}
             <StaggerItem className="lg:col-span-2">
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
                 <a href={projects[0].url} target="_blank" rel="noreferrer" className="aspect-video w-full overflow-hidden block bg-muted">
@@ -72,15 +72,13 @@ export default function HomePage() {
                   <p className="text-sm text-muted-foreground mb-4 flex-1">
                     {projects[0].summary}
                   </p>
-                
-<div className="flex flex-wrap gap-1.5">
-  {projects[0].stack.slice(0, 3).map((tech) => (
-    <span key={tech} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
-      {tech}
-    </span>
-  ))}
-</div>
-
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/40">
+                    <div className="flex flex-wrap gap-1.5">
+                      {projects[0].stack.slice(0, 3).map((tech) => (
+                        <span key={tech} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
+                          {tech}
+                        </span>
+                      ))}
                     </div>
                     <a
                       href={projects[0].url}
