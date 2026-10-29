@@ -82,7 +82,7 @@ export default function HomePage() {
                     </div>
                     <a
                       href={projects[0].url}
-                      target="_blank"
+                      target="#"
                       rel="noreferrer"
                       className="text-xs sm:text-sm font-medium text-primary hover:underline"
                     >
