@@ -33,9 +33,9 @@ export default function HomePage() {
         </div>
       </section>
 
-            {/* Selected Work: Bento Grid (Compact & Static) */}
+            {/* Selected Work: Bento Grid (Full Container Width, Compact Cards) */}
       <section className="py-16 bg-background">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="container mx-auto px-4">
           <FadeUp>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
@@ -54,7 +54,7 @@ export default function HomePage() {
             {/* 1. Website (Featured Anchor - Spans 2 Columns) */}
             <StaggerItem className="lg:col-span-2">
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <a href={projects[0].url} target="_blank" rel="noreferrer" className="aspect-[16/9] w-full overflow-hidden block bg-muted">
+                <a href={projects[0].url} target="_blank" rel="noreferrer" className="aspect-[2/1] w-full overflow-hidden block bg-muted">
                   <img
                     src={projects[0].image}
                     alt={projects[0].name}
@@ -69,7 +69,7 @@ export default function HomePage() {
                   <h3 className="text-lg font-bold text-foreground mb-1.5">
                     {projects[0].name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 flex-1">
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 flex-1 line-clamp-2">
                     {projects[0].summary}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/40">
@@ -96,7 +96,7 @@ export default function HomePage() {
             {/* 2. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="aspect-square w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[0].items[0].image}
                     alt={designCampaigns[0].items[0].title}
@@ -119,7 +119,7 @@ export default function HomePage() {
             {/* 3. PinPoint Hygiene Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="aspect-square w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[1].items[0].image}
                     alt={designCampaigns[1].items[0].title}
@@ -142,7 +142,7 @@ export default function HomePage() {
             {/* 4. Trinitas School Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="aspect-square w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[2].items[0].image}
                     alt={designCampaigns[2].items[0].title}
@@ -165,7 +165,7 @@ export default function HomePage() {
             {/* 5. Photography (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/photography" className="aspect-square w-full overflow-hidden block bg-muted">
+                <Link to="/photography" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
                   <img
                     src={photography[0]?.image}
                     alt={photography[0]?.title}
