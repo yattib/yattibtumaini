@@ -33,7 +33,7 @@ export default function HomePage() {
         </div>
       </section>
 
-            {/* Selected Work: Bento Grid (Full Container Width, Compact Cards) */}
+      {/* Selected Work: Bento Grid */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <FadeUp>
@@ -93,7 +93,7 @@ export default function HomePage() {
               </div>
             </StaggerItem>
 
-                       {/* 2. Mwewe Cleaning Poster (1 Column) */}
+            {/* 2. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
                 <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
@@ -186,7 +186,9 @@ export default function HomePage() {
                 </div>
               </div>
             </StaggerItem>
-
+          </StaggerContainer>
+        </div>
+      </section>
 
 
       <section className="py-20 bg-muted/50">
