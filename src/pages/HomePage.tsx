@@ -86,7 +86,7 @@ export default function HomePage() {
                       rel="noreferrer"
                       className="text-xs sm:text-sm font-medium text-primary hover:underline"
                     >
-                      Visit live site
+                      This site
                     </a>
                   </div>
                 </div>
