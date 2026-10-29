@@ -72,13 +72,15 @@ export default function HomePage() {
                   <p className="text-sm text-muted-foreground mb-4 flex-1">
                     {projects[0].summary}
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/40">
-                    <div className="flex flex-wrap gap-1.5">
-                      {projects[0].tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
-                          {tag}
-                        </span>
-                      ))}
+                
+<div className="flex flex-wrap gap-1.5">
+  {projects[0].stack.slice(0, 3).map((tech) => (
+    <span key={tech} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
+      {tech}
+    </span>
+  ))}
+</div>
+
                     </div>
                     <a
                       href={projects[0].url}
