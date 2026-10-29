@@ -16,7 +16,7 @@ export default function PhotographyPage() {
         <div className="container mx-auto px-4">
           <PortfolioGallery items={allPhotos} kind="photo" />
           <div className="mt-10 flex flex-wrap gap-4">
-            <Button asChild><a href={photographyAlbum} target="_blank" rel="noreferrer">Full album</a></Button>
+            {/*<Button asChild><a href={photographyAlbum} target="_blank" rel="noreferrer">Full album</a></Button>*/}
             <Button variant="outline" asChild><a href={profile.instagram} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" />Instagram</a></Button>
           </div>
         </div>
