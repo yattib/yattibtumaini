@@ -93,10 +93,10 @@ export default function HomePage() {
               </div>
             </StaggerItem>
 
-            {/* 2. Mwewe Cleaning Poster (1 Column) */}
+                       {/* 2. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="h-65 sm:h-80 w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[0].items[0].image}
                     alt={designCampaigns[0].items[0].title}
@@ -119,7 +119,7 @@ export default function HomePage() {
             {/* 3. PinPoint Hygiene Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[1].items[0].image}
                     alt={designCampaigns[1].items[0].title}
@@ -142,7 +142,7 @@ export default function HomePage() {
             {/* 4. Trinitas School Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[2].items[0].image}
                     alt={designCampaigns[2].items[0].title}
@@ -165,7 +165,7 @@ export default function HomePage() {
             {/* 5. Photography (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/photography" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
+                <Link to="/photography" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={photography[0]?.image}
                     alt={photography[0]?.title}
@@ -186,9 +186,7 @@ export default function HomePage() {
                 </div>
               </div>
             </StaggerItem>
-          </StaggerContainer>
-        </div>
-      </section>
+
 
 
       <section className="py-20 bg-muted/50">
