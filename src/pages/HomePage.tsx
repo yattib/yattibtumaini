@@ -33,7 +33,7 @@ export default function HomePage() {
         </div>
       </section>
 
-           {/* Option B: Uniform 5-Card Grid */}
+       {/* Selected Work: Option 1 (Bento Grid - Text Below Image) */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <FadeUp>
@@ -50,107 +50,138 @@ export default function HomePage() {
             </div>
           </FadeUp>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-            {/* 1. Website */}
-            <StaggerItem>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* 1. Website (Featured Anchor - Spans 2 Columns, Stacked Vertical) */}
+            <StaggerItem className="lg:col-span-2">
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
-                <a href={projects[0].url} target="_blank" rel="noreferrer" className="aspect-square overflow-hidden block">
+                <a href={projects[0].url} target="_blank" rel="noreferrer" className="aspect-video w-full overflow-hidden block bg-muted">
                   <img
                     src={projects[0].image}
                     alt={projects[0].name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </a>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-xs font-medium text-primary mb-1">Web Development</span>
-                  <h3 className="text-base font-semibold text-foreground mb-1">{projects[0].name}</h3>
-                  <p className="text-xs text-muted-foreground flex-1 line-clamp-2 mb-4">{projects[0].summary}</p>
-                  <a href={projects[0].url} target="_blank" rel="noreferrer" className="text-xs font-medium text-primary hover:underline">
-                    View site
-                  </a>
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-xs font-semibold text-primary uppercase tracking-wider">Web Development</span>
+                    <span className="text-xs text-muted-foreground">• Featured Site</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    {projects[0].name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4 flex-1">
+                    {projects[0].summary}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/40">
+                    <div className="flex flex-wrap gap-1.5">
+                      {projects[0].tags.slice(0, 3).map((tag) => (
+                        <span key={tag} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <a
+                      href={projects[0].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      Visit live site
+                    </a>
+                  </div>
                 </div>
               </CardHover>
             </StaggerItem>
 
-            {/* 2. Mwewe Poster */}
+            {/* 2. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
-                <Link to="/projects" className="aspect-square overflow-hidden block">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[0].items[0].image}
                     alt={designCampaigns[0].items[0].title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-xs font-medium text-primary mb-1">Graphic Design</span>
-                  <h3 className="text-base font-semibold text-foreground mb-1">{designCampaigns[0].items[0].title}</h3>
-                  <p className="text-xs text-muted-foreground flex-1 mb-4">Mwewe Cleaning & Fumigation</p>
-                  <Link to="/projects" className="text-xs font-medium text-primary hover:underline">
-                    View campaigns
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Graphic Design</span>
+                  <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    {designCampaigns[0].items[0].title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4 flex-1">Mwewe Cleaning & Fumigation</p>
+                  <Link to="/projects" className="text-sm font-medium text-primary hover:underline">
+                    View design campaigns
                   </Link>
                 </div>
               </CardHover>
             </StaggerItem>
 
-            {/* 3. PinPoint Poster */}
+            {/* 3. PinPoint Hygiene Poster (1 Column) */}
             <StaggerItem>
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
-                <Link to="/projects" className="aspect-square overflow-hidden block">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[1].items[0].image}
                     alt={designCampaigns[1].items[0].title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-xs font-medium text-primary mb-1">Graphic Design</span>
-                  <h3 className="text-base font-semibold text-foreground mb-1">{designCampaigns[1].items[0].title}</h3>
-                  <p className="text-xs text-muted-foreground flex-1 mb-4">PinPoint Hygiene Services</p>
-                  <Link to="/projects" className="text-xs font-medium text-primary hover:underline">
-                    View campaigns
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Graphic Design</span>
+                  <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    {designCampaigns[1].items[0].title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4 flex-1">PinPoint Hygiene Services</p>
+                  <Link to="/projects" className="text-sm font-medium text-primary hover:underline">
+                    View design campaigns
                   </Link>
                 </div>
               </CardHover>
             </StaggerItem>
 
-            {/* 4. Trinitas Poster */}
+            {/* 4. Trinitas School Poster (1 Column) */}
             <StaggerItem>
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
-                <Link to="/projects" className="aspect-square overflow-hidden block">
+                <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[2].items[0].image}
                     alt={designCampaigns[2].items[0].title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-xs font-medium text-primary mb-1">Graphic Design</span>
-                  <h3 className="text-base font-semibold text-foreground mb-1">{designCampaigns[2].items[0].title}</h3>
-                  <p className="text-xs text-muted-foreground flex-1 mb-4">Trinitas International School</p>
-                  <Link to="/projects" className="text-xs font-medium text-primary hover:underline">
-                    View campaigns
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Graphic Design</span>
+                  <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    {designCampaigns[2].items[0].title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4 flex-1">Trinitas International School</p>
+                  <Link to="/projects" className="text-sm font-medium text-primary hover:underline">
+                    View design campaigns
                   </Link>
                 </div>
               </CardHover>
             </StaggerItem>
 
-            {/* 5. Photography */}
+            {/* 5. Photography (1 Column) */}
             <StaggerItem>
               <CardHover className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col group">
-                <Link to="/photography" className="aspect-square overflow-hidden block">
+                <Link to="/photography" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
                   <img
                     src={photography[0]?.image}
                     alt={photography[0]?.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-xs font-medium text-primary mb-1">Photography</span>
-                  <h3 className="text-base font-semibold text-foreground mb-1">{photography[0]?.title}</h3>
-                  <p className="text-xs text-muted-foreground flex-1 line-clamp-2 mb-4">{photography[0]?.caption}</p>
-                  <Link to="/photography" className="text-xs font-medium text-primary hover:underline">
-                    View gallery
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Photography</span>
+                  <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    {photography[0]?.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-4 flex-1 line-clamp-2">
+                    {photography[0]?.caption}
+                  </p>
+                  <Link to="/photography" className="text-sm font-medium text-primary hover:underline">
+                    View photo gallery
                   </Link>
                 </div>
               </CardHover>
