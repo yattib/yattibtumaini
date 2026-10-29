@@ -96,7 +96,7 @@ export default function HomePage() {
             {/* 2. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/projects" className="h-56 sm:h-60 w-full overflow-hidden block bg-muted">
+                <Link to="/projects" className="h-65 sm:h-80 w-full overflow-hidden block bg-muted">
                   <img
                     src={designCampaigns[0].items[0].image}
                     alt={designCampaigns[0].items[0].title}
