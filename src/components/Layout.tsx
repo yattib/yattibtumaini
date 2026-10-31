@@ -101,7 +101,7 @@ function Footer() {
           <div>
             <div className="mb-4"><Logo /></div>
             <p className="text-sm text-secondary-foreground/70 leading-relaxed">
-              Front-end developer and graphic designer in Nairobi, crafting accessible interfaces with a strong visual identity.
+              Front-end developer and graphic designer, crafting accessible interfaces with a strong visual identity.
             </p>
           </div>
           <div>
