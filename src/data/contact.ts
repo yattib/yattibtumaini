@@ -11,9 +11,9 @@ export function enquiryMailto(form: ContactEnquiry, recipient: string) {
 export type EnquiryErrors = Partial<Record<"name" | "email" | "need" | "message", string>>;
 export function enquiryErrors(form: ContactEnquiry): EnquiryErrors {
   const e: EnquiryErrors = {};
-  if (!form.name.trim()) e.name = "Please enter your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Please enter a valid email address.";
-  if (!needs.includes(form.need)) e.need = "Please choose what you need.";
-  if (form.message.trim().length < 10) e.message = "Please describe your project (at least 10 characters).";
+  if (!form.name.trim()) e.name = "Enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address.";
+  if (!needs.includes(form.need)) e.need = "Choose what you need.";
+  if (form.message.trim().length < 10) e.message = "Describe your project (at least 10 characters).";
   return e;
 }

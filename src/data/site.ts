@@ -9,7 +9,7 @@ export const profile = {
   phoneHref: "tel:+254116608948",
   github: "https://github.com/yattib",
   instagram: "https://www.instagram.com/yattib_",
-  instagramHandle: "@yattib_tumaini",
+  instagramHandle: "@yattib_",
   linkedin: "https://www.linkedin.com/in/yattib-tumaini-2ab8a42bb",
   languages: ["English – fluent", "Swahili – native", "French – intermediate"],
 };
