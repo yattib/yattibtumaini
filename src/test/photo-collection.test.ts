@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { uniqueNewestPhotos } from "../lib/photo-collection";
+import { photoTimestamp, uniqueNewestPhotos } from "../lib/photo-collection";
 
 describe("photo collection rules", () => {
+  it("reads dates without requiring a duplicate identity or image URL", () => {
+    expect(photoTimestamp({ modifiedAt: "2026-10-21T00:00:00Z" })).toBe(Date.UTC(2026, 9, 21));
+    expect(photoTimestamp({})).toBe(0);
+  });
   it("removes duplicate photos even when their image URLs differ", () => {
     const result = uniqueNewestPhotos([
       { photoId: "same-shot", image: "original.jpg", takenAt: "2025-01-01T00:00:00Z" },

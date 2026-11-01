@@ -6,7 +6,7 @@ export type DatedPhoto = {
 };
 
 /** Prefer a source modification date; otherwise use the source photo date. */
-export function photoTimestamp(photo: DatedPhoto): number {
+export function photoTimestamp(photo: Pick<DatedPhoto, "modifiedAt" | "takenAt">): number {
   for (const date of [photo.modifiedAt, photo.takenAt]) {
     if (!date) continue;
     const timestamp = Date.parse(date);
