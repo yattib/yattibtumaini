@@ -93,7 +93,33 @@ export default function HomePage() {
               </div>
             </StaggerItem>
 
-            {/* 2. Mwewe Cleaning Poster (1 Column) */}
+
+          {/* 2. Photography (1 Column) */}
+            <StaggerItem>
+              <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
+                <Link to="/photography" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
+                  <img
+                    src={photography[0]?.image}
+                    alt={photography[0]?.title}
+                    className="w-full h-full object-cover"
+                  />
+                </Link>
+                <div className="p-4 sm:p-5 flex flex-col flex-1">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Photography</span>
+                  <h3 className="text-base font-bold text-foreground mb-1">
+                    {photography[0]?.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-3 flex-1 line-clamp-2">
+                    {photography[0]?.caption}
+                  </p>
+                  <Link to="/photography" className="text-xs sm:text-sm font-medium text-primary hover:underline">
+                    View photo gallery
+                  </Link>
+                </div>
+              </div>
+            </StaggerItem>
+
+            {/* 3. Mwewe Cleaning Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
                 <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
@@ -116,7 +142,7 @@ export default function HomePage() {
               </div>
             </StaggerItem>
 
-            {/* 3. PinPoint Hygiene Poster (1 Column) */}
+            {/* 4. PinPoint Hygiene Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
                 <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
@@ -139,7 +165,7 @@ export default function HomePage() {
               </div>
             </StaggerItem>
 
-            {/* 4. Trinitas School Poster (1 Column) */}
+            {/* 5. Trinitas School Poster (1 Column) */}
             <StaggerItem>
               <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
                 <Link to="/projects" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
@@ -157,31 +183,6 @@ export default function HomePage() {
                   <p className="text-xs text-muted-foreground mb-3 flex-1">Trinitas International School</p>
                   <Link to="/projects" className="text-xs sm:text-sm font-medium text-primary hover:underline">
                     View design campaigns
-                  </Link>
-                </div>
-              </div>
-            </StaggerItem>
-
-            {/* 5. Photography (1 Column) */}
-            <StaggerItem>
-              <div className="bg-card rounded-xl overflow-hidden shadow-card border border-border/50 h-full flex flex-col">
-                <Link to="/photography" className="aspect-[4/5] w-full overflow-hidden block bg-muted">
-                  <img
-                    src={photography[0]?.image}
-                    alt={photography[0]?.title}
-                    className="w-full h-full object-cover"
-                  />
-                </Link>
-                <div className="p-4 sm:p-5 flex flex-col flex-1">
-                  <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Photography</span>
-                  <h3 className="text-base font-bold text-foreground mb-1">
-                    {photography[0]?.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mb-3 flex-1 line-clamp-2">
-                    {photography[0]?.caption}
-                  </p>
-                  <Link to="/photography" className="text-xs sm:text-sm font-medium text-primary hover:underline">
-                    View photo gallery
                   </Link>
                 </div>
               </div>

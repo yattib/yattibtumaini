@@ -12,7 +12,7 @@ export default function NotFound() {
           <p className="text-primary-foreground/75 max-w-md mx-auto mb-8">That address doesn't exist. It may have been removed or the link may have a typo.</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button variant="hero" size="lg" asChild><Link to="/">Go to home page</Link></Button>
-            <Button variant="hero-outline" size="lg" asChild><Link to="/projects">See my work</Link></Button>
+            {/*<Button variant="hero-outline" size="lg" asChild><Link to="/projects">See my work</Link></Button>*/}
           </div>
         </div>
       </section>

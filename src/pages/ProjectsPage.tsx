@@ -68,7 +68,7 @@ export default function ProjectsPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Button variant="outline" asChild><a href={profile.instagram} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" />Instagram</a></Button>
           </div>
-          <div className="mt-12 border-t border-border pt-8"><h3 className="text-xl text-foreground mb-3">Media interests</h3><p className="text-muted-foreground">Alongside photography, I have a growing interest in videography and sound engineering — exploring visual storytelling, editing, recording and mixing.</p></div>
+          <div className="mt-12 border-t border-border pt-8"><h3 className="text-xl text-foreground mb-3">Media interests</h3><p className="text-muted-foreground">Alongside photography, I have a growing interest in videography and sound engineering exploring visual storytelling, editing, recording and mixing.</p></div>
         </div>
       </section>
       <ContactCta />
