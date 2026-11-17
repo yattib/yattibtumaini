@@ -6,3 +6,4 @@
 - Keep contact enquiries as mailto drafts rather than claiming an email was delivered without an email service.
 - Render uploaded artwork in an inspectable image gallery with company grouping so original campaign layouts are not cropped.
 - Build Work previews and the Photography page from one deduplicated photo collection with source date provenance; never treat asset upload times as photo modification dates.
+- Keep the shared logo in the header and footer sourced from its Lovable asset pointer; keep the favicon as a local public file.

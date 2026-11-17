@@ -1,11 +1,12 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Code2, Github, Linkedin, Instagram, Sun, Moon } from "lucide-react";
+import { Menu, Github, Linkedin, Instagram, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/data/site";
+import brandMark from "@/assets/yattib-mark.svg.asset.json";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -20,9 +21,9 @@ const isActivePath = (current: string, path: string) =>
 
 function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2 ${className}`}>
-      <Code2 className="h-7 w-7 text-primary" />
-      <span className="text-xl font-bold">Yattib Tumaini</span>
+    <span className={`flex items-center gap-2.5 ${className}`}>
+      <img src={brandMark.url} alt="Yattib Tumaini logo mark" className="h-9 w-9 shrink-0 object-contain" />
+      <span className="text-lg font-bold sm:text-xl">Yattib Tumaini</span>
     </span>
   );
 }
@@ -33,9 +34,9 @@ function Header() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <header className="fixed top-0 w-full bg-card/95 backdrop-blur-sm border-b border-border z-50">
+    <header className="site-header fixed top-0 z-50 w-full border-b backdrop-blur-sm">
       <div className="container mx-auto flex items-center justify-between py-4 px-4">
-        <Link to="/" className="text-foreground"><Logo /></Link>
+        <Link to="/" className="header-brand"><Logo /></Link>
 
         <nav className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
@@ -44,8 +45,8 @@ function Header() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors ${
-                  active ? "text-primary" : "text-muted-foreground hover:text-primary"
+                className={`header-link relative px-4 py-2 text-sm font-medium transition-colors ${
+                  active ? "is-active" : ""
                 }`}
               >
                 {link.label}
@@ -58,7 +59,7 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+        <Button className="header-icon" variant="ghost" size="icon" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
           {resolvedTheme === "dark" ? <Sun /> : <Moon />}
         </Button>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -68,7 +69,7 @@ function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-80 bg-card p-6">
-            <div className="mb-8 text-foreground"><Logo /></div>
+            <div className="mobile-sheet-brand mb-8 rounded-md p-3"><Logo /></div>
             <nav className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link

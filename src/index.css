@@ -83,6 +83,11 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --header-background: 224.347826 51.111111% 8.823529%;
+    --header-foreground: 223.333333 69.230769% 94.901961%;
+    --header-muted: 220.500000 28.169863% 78%;
+    --header-border: 224.680851 38.842975% 23.725490%;
   }
   .dark {
     --background: 224.347826 51.111111% 8.823529%;
@@ -102,6 +107,10 @@
     --accent: 226.153846 100.000000% 74.509804%;
     --accent-foreground: 224.347826 51.111111% 8.823529%;
     --ring: 226.153846 100.000000% 74.509804%;
+    --header-background: 224.347826 51.111111% 8.823529%;
+    --header-foreground: 223.333333 69.230769% 94.901961%;
+    --header-muted: 220.500000 28.169863% 78%;
+    --header-border: 224.680851 38.842975% 23.725490%;
     --gradient-featured: linear-gradient(135deg, hsl(var(--card)), hsl(var(--background)));
     --gradient-research: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)));
     --gradient-cta: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
@@ -165,6 +174,25 @@
 }
 
 @layer components {
+  .site-header {
+    background-color: hsl(var(--header-background) / 0.97);
+    border-color: hsl(var(--header-border));
+  }
+  .site-header .header-brand,
+  .site-header .header-icon,
+  .mobile-sheet-brand {
+    color: hsl(var(--header-foreground));
+  }
+  .site-header .header-link {
+    color: hsl(var(--header-muted));
+  }
+  .site-header .header-link:hover,
+  .site-header .header-link.is-active {
+    color: hsl(var(--primary));
+  }
+  .mobile-sheet-brand {
+    background-color: hsl(var(--header-background));
+  }
   .article { @apply text-muted-foreground leading-relaxed; }
   .article > * + * { @apply mt-4; }
   .article h2 { @apply text-2xl font-bold text-foreground mt-10; }
