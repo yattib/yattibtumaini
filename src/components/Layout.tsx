@@ -27,7 +27,7 @@ function Logo({ className = "" }: { className?: string }) {
       <img
         src="/yattiblogo.svg"
         alt="Logo"
-        className="h-13 w-13 shrink-0 object-contain"
+        className="h-12 w-12 shrink-0 object-contain"
       />
       <span className="text-lg font-bold sm:text-xl"></span>
     </span>
