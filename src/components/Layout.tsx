@@ -6,6 +6,8 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/data/site";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
+
 {
   /*import brandMark from "@/assets/yattib-tumaini-mark.svg.asset.json";*/
 }
@@ -166,6 +168,7 @@ function Footer() {
                   {profile.phone}
                 </a>
               </li>
+
               <li>{profile.location}</li>
             </ul>
           </div>
@@ -214,6 +217,18 @@ function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1 pt-[73px] pb-16 lg:pb-0">
+        <AnimatePresence mode="wait">{children}</AnimatePresence>
+      </main>
+      <Footer />
+      <WhatsAppWidget />
+    </div>
   );
 }
 

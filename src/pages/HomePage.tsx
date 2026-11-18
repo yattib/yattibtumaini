@@ -18,6 +18,7 @@ import { Page, ContactCta } from "@/components/PageBits";
 import { projects, skills, practiceNote } from "@/data/site";
 import { heroMedia } from "@/data/media";
 import { designCampaigns, photography } from "@/data/media";
+import { WorkWithMeModal } from "@/pages/Form";
 
 const skillIcons = [Monitor, Palette, Camera, Clapperboard, GitBranch];
 
@@ -71,9 +72,14 @@ export default function HomePage() {
               asChild>
               <Link to="/projects">See my work</Link>
             </Button>
-            <Button variant="hero-outline" size="lg" asChild>
-              <Link to="/contact">Work with me</Link>
-            </Button>
+
+            <WorkWithMeModal
+              trigger={
+                <Button variant="hero-outline" size="lg">
+                  Work with me
+                </Button>
+              }
+            />
           </div>
         </div>
       </section>

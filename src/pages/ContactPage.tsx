@@ -1,92 +1,194 @@
-import { FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Loader2 } from "lucide-react";
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  Instagram,
+  MessageCircle,
+  Clock,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { FadeUp } from "@/components/MotionWrappers";
+import {
+  FadeUp,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { profile } from "@/data/site";
-import { needs, budgets, enquiryErrors, enquiryMailto, type EnquiryErrors } from "@/data/contact";
-
-const steps = [
-  { title: "You tell me what you need", text: "The goal, who it's for, and any deadline." },
-  { title: "I reply with questions and an estimate", text: "I reply as soon as possible" },
-  { title: "We build in stages", text: "You see working progress along the way and can give feedback before launch." },
-];
-const selectClass = "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+import { WorkWithMeModal } from "@/pages/Form";
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", need: "", budget: budgets[0], message: "" });
-  const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [sending, setSending] = useState(false);
-  const navigate = useNavigate();
-  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const found = enquiryErrors(form);
-    setErrors(found);
-    if (Object.keys(found).length) {
-      document.getElementById(Object.keys(found)[0])?.focus();
-      return;
-    }
-    setSending(true);
-    window.location.href = enquiryMailto(form, profile.email);
-    setTimeout(() => navigate("/thank-you"), 800);
-  };
+  const whatsappUrl = `https://wa.me/254116608948?text=${encodeURIComponent(
+    "Hi Yattib, I came across your portfolio and would like to get in touch with you.",
+  )}`;
 
   return (
     <Page>
-      <PageHero title="Contact" subtitle="Tell me about your project or opportunity." />
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <FadeUp className="lg:col-span-2">
-            <form noValidate onSubmit={submit} className="bg-card rounded-xl p-8 lg:p-10 shadow-card space-y-5">
-              <h2 className="text-2xl font-bold text-foreground">Send a message</h2>
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div className="space-y-2"><Label htmlFor="name">Your name</Label><Input id="name" required aria-invalid={!!errors.name} aria-describedby="name-err" className={errors.name ? "border-destructive" : ""} value={form.name} onChange={set("name")} />{errors.name && <p id="name-err" className="text-sm text-destructive">{errors.name}</p>}</div>
-                <div className="space-y-2"><Label htmlFor="email">Email address</Label><Input id="email" type="email" required aria-invalid={!!errors.email} aria-describedby="email-err" className={errors.email ? "border-destructive" : ""} value={form.email} onChange={set("email")} />{errors.email && <p id="email-err" className="text-sm text-destructive">{errors.email}</p>}</div>
-                <div className="space-y-2"><Label htmlFor="need">What do you need?</Label>
-                  <select id="need" required className={selectClass} value={form.need} onChange={set("need")}><option value="" disabled>Select a service</option>{needs.map((n) => <option key={n}>{n}</option>)}</select>{errors.need && <p className="text-sm text-destructive">{errors.need}</p>}</div>
-                <div className="space-y-2"><Label htmlFor="budget">Budget (optional)</Label>
-                  <select id="budget" className={selectClass} value={form.budget} onChange={set("budget")}>{budgets.map((n) => <option key={n}>{n}</option>)}</select></div>
+      <PageHero
+        title="Contact"
+        subtitle="Reach out for web projects, design campaigns, photography, or direct enquiries."
+      />
+
+      <section className="py-12 sm:py-16 bg-background">
+        <div className="container mx-auto px-4 max-w-5xl">
+          {/* Quick Info Bar */}
+          <FadeUp className="mb-10 bg-card border border-border rounded-xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-card">
+            <div className="flex flex-wrap items-center gap-6 text-sm">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <MapPin className="h-4 w-4 text-primary shrink-0" />
+                <span>{profile.location}</span>
               </div>
-              <div className="space-y-2"><Label htmlFor="message">Message</Label><Textarea id="message" rows={6} required aria-invalid={!!errors.message} className={errors.message ? "border-destructive" : ""} value={form.message} onChange={set("message")} />{errors.message && <p className="text-sm text-destructive">{errors.message}</p>}</div>
-              <Button type="submit" size="lg" disabled={sending}>{sending ? <><Loader2 className="h-4 w-4 animate-spin" /> Opening your email…</> : "Send message"}</Button>
-            </form>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Clock className="h-4 w-4 text-primary shrink-0" />
+                <span>I reply as soon as possible</span>
+              </div>
+              <div className="flex items-center gap-2 text-primary font-medium">
+                <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                <span>Available for new projects</span>
+              </div>
+            </div>
+
+            {/* Launch Modal CTA */}
+            <WorkWithMeModal
+              trigger={
+                <Button size="lg" className="w-full sm:w-auto gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  Work with me
+                </Button>
+              }
+            />
           </FadeUp>
-          <FadeUp delay={0.1} className="space-y-6">
-            <div className="bg-card rounded-xl p-8 shadow-card">
-              <h3 className="text-lg font-bold text-foreground mb-4">Details</h3>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex gap-2"><Mail className="h-4 w-4 text-primary" /><a href={`mailto:${profile.email}`} className="hover:text-primary">{profile.email}</a></li>
-                <li className="flex gap-2"><Phone className="h-4 w-4 text-primary" /><a href={profile.phoneHref} className="hover:text-primary">{profile.phone}</a></li>
-                <li className="flex gap-2"><MapPin className="h-4 w-4 text-primary" />{profile.location}</li>
-                <li className="flex gap-2"><Github className="h-4 w-4 text-primary" /><a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-primary">GitHub</a></li>
-                <li className="flex gap-2"><Instagram className="h-4 w-4 text-primary" /><a href={profile.instagram} target="_blank" rel="noreferrer" className="hover:text-primary">{profile.instagramHandle}</a></li>
-                <li className="flex gap-2"><Linkedin className="h-4 w-4 text-primary" /><a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary">LinkedIn</a></li>
-              </ul>
-            </div>
-            <div className="bg-featured rounded-xl p-8 border border-primary/20">
-              <h3 className="text-lg font-bold text-foreground mb-2">Availability</h3>
-              <p className="text-sm font-medium text-primary flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-primary" /> Available for new projects</p>
-               <p className="text-sm text-muted-foreground mt-1">I reply as soon as possible</p>
-            </div>
-            <div className="bg-card rounded-xl p-8 shadow-card">
-              <h3 className="text-lg font-bold text-foreground mb-4">How a project works</h3>
-              <ol className="space-y-4">
-                {steps.map((s, i) => (
-                  <li key={s.title} className="flex gap-3">
-                    <span className="h-7 w-7 shrink-0 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center font-mono-data">{i + 1}</span>
-                    <div><p className="font-medium text-foreground text-sm">{s.title}</p><p className="text-sm text-muted-foreground">{s.text}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </FadeUp>
+
+          {/* Section Heading */}
+          <div className="mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+              Who to contact
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Select the appropriate channel based on your enquiry.
+            </p>
+          </div>
+
+          {/* Directory Cards Grid */}
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Card 1: General Enquiries */}
+            <StaggerItem>
+              <div className="bg-card border border-border rounded-xl p-6 sm:p-7 h-full flex flex-col justify-between shadow-card hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">
+                    General Enquiries
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                    For project collaborations, service estimates, design
+                    consultations, or general questions.
+                  </p>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/60">
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                    Email directly
+                  </p>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="text-sm font-medium text-primary hover:underline break-all">
+                    {profile.email}
+                  </a>
+                </div>
+              </div>
+            </StaggerItem>
+
+            {/* Card 2: Direct / Urgent Enquiries */}
+            <StaggerItem>
+              <div className="bg-card border border-border rounded-xl p-6 sm:p-7 h-full flex flex-col justify-between shadow-card hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="h-10 w-10 rounded-lg bg-[#25D366]/15 text-[#25D366] flex items-center justify-center mb-4">
+                    <MessageCircle className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">
+                    Direct / Urgent
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                    For fast responses, time-sensitive briefs, or quick
+                    conversations via call or WhatsApp.
+                  </p>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/60 space-y-3">
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                      Direct line
+                    </p>
+                    <a
+                      href={profile.phoneHref}
+                      className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-1.5">
+                      <Phone className="h-3.5 w-3.5 text-primary" />
+                      {profile.phone}
+                    </a>
+                  </div>
+                  <div>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#25D366] hover:underline">
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Open WhatsApp chat
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </StaggerItem>
+
+            {/* Card 3: Social & Connect */}
+            <StaggerItem>
+              <div className="bg-card border border-border rounded-xl p-6 sm:p-7 h-full flex flex-col justify-between shadow-card hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="h-10 w-10 rounded-lg bg-secondary text-foreground flex items-center justify-center mb-4">
+                    <Instagram className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">
+                    Social & Connect
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                    Follow ongoing design updates, photography pieces, and code
+                    repositories across social platforms.
+                  </p>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-border/60 space-y-2.5">
+                  <a
+                    href={profile.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Instagram className="h-4 w-4" />
+                    <span>Instagram ({profile.instagramHandle})</span>
+                  </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Github className="h-4 w-4" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Linkedin className="h-4 w-4" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
     </Page>
