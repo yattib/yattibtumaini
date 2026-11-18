@@ -25,7 +25,7 @@ function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
       <img
-        src="/yattib-tumaini-mark.svg"
+        src="/yattib_tumaini_logo_vector.svg"
         alt="Logo"
         className="h-9 w-9 shrink-0 object-contain"
       />
