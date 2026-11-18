@@ -14,5 +14,5 @@
 - [ ] Remove Blog from the homepage, navigation, routes and sitemap.
 - [ ] Refresh the changed album, deduplicate and preserve newest-first ordering.
 - [ ] Make Work photo previews clickable and verify both galleries.
-- [x] Add the supplied recolored logo and matching favicon; coordinate the header colors.
-- [x] Reduce homepage selected-work card image heights without changing the grid arrangement.
+- [x] Use the supplied logo recolored to the dark-theme palette in the header and matching favicon; retain coordinated header colors.
+- [x] Reduce homepage Selected Work card padding and overall footprint without shrinking images or changing the grid arrangement.

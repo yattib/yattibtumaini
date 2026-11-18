@@ -61,18 +61,18 @@ export default function HomePage() {
                     className="w-full h-full object-cover"
                   />
                 </a>
-                <div className="p-4 sm:p-5 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-1.5">
+                <div className="p-3 sm:p-4 flex flex-col flex-1">
+                  <div className="flex items-center gap-1.5 mb-1">
                     <span className="text-xs font-semibold text-primary uppercase tracking-wider">Web Development</span>
                     <span className="text-xs text-muted-foreground">• Featured Site</span>
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-1.5">
+                  <h3 className="text-lg font-bold text-foreground mb-1">
                     {projects[0].name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 flex-1 line-clamp-2">
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-2 flex-1 line-clamp-2">
                     {projects[0].summary}
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/40">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/40">
                     <div className="flex flex-wrap gap-1.5">
                       {projects[0].stack.slice(0, 3).map((tech) => (
                         <span key={tech} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
@@ -104,12 +104,12 @@ export default function HomePage() {
                     className="w-full h-full object-cover"
                   />
                 </Link>
-                <div className="p-3 sm:p-4 flex flex-col flex-1">
+                <div className="p-2.5 sm:p-3 flex flex-col flex-1">
                   <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Photography</span>
-                  <h3 className="text-base font-bold text-foreground mb-1">
+                  <h3 className="text-base font-bold text-foreground mb-0.5">
                     {photography[0]?.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-3 flex-1 line-clamp-2">
+                  <p className="text-xs text-muted-foreground mb-2 flex-1 line-clamp-2">
                     {photography[0]?.caption}
                   </p>
                   <Link to="/photography" className="text-xs sm:text-sm font-medium text-primary hover:underline">
@@ -129,12 +129,12 @@ export default function HomePage() {
                     className="w-full h-full object-contain"
                   />
                 </Link>
-                <div className="p-3 sm:p-4 flex flex-col flex-1">
+                <div className="p-2.5 sm:p-3 flex flex-col flex-1">
                   <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Graphic Design</span>
-                  <h3 className="text-base font-bold text-foreground mb-1">
+                  <h3 className="text-base font-bold text-foreground mb-0.5">
                     {designCampaigns[0].items[0].title}
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-3 flex-1">Mwewe Cleaning & Fumigation</p>
+                  <p className="text-xs text-muted-foreground mb-2 flex-1">Mwewe Cleaning & Fumigation</p>
                   <Link to="/projects" className="text-xs sm:text-sm font-medium text-primary hover:underline">
                     View design campaigns
                   </Link>
@@ -152,9 +152,9 @@ export default function HomePage() {
                     className="w-full h-full object-contain"
                   />
                 </Link>
-                <div className="p-3 sm:p-4 flex flex-col flex-1">
+                <div className="p-2.5 sm:p-3 flex flex-col flex-1">
                   <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Graphic Design</span>
-                  <h3 className="text-base font-bold text-foreground mb-1">
+                  <h3 className="text-base font-bold text-foreground mb-0.5">
                     {designCampaigns[1].items[0].title}
                   </h3>
                   <p className="text-xs text-muted-foreground mb-3 flex-1">PinPoint Hygiene Services</p>
@@ -175,9 +175,9 @@ export default function HomePage() {
                     className="w-full h-full object-contain"
                   />
                 </Link>
-                <div className="p-3 sm:p-4 flex flex-col flex-1">
+                <div className="p-2.5 sm:p-3 flex flex-col flex-1">
                   <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Graphic Design</span>
-                  <h3 className="text-base font-bold text-foreground mb-1">
+                  <h3 className="text-base font-bold text-foreground mb-0.5">
                     {designCampaigns[2].items[0].title}
                   </h3>
                   <p className="text-xs text-muted-foreground mb-3 flex-1">Trinitas International School</p>

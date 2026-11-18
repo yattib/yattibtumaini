@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { profile } from "@/data/site";
-import brandMark from "@/assets/yattib-mark.svg.asset.json";
+import brandMark from "@/assets/yattib-tumaini-mark.svg.asset.json";
 
 const navLinks = [
   { label: "Home", path: "/" },
