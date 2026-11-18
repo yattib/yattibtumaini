@@ -1,10 +1,19 @@
 import { useState } from "react";
-import { MessageCircle, X, ExternalLink } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+
+function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7.02 8.48 7.02 9.68C7.02 10.88 7.89 12.04 8.01 12.2C8.13 12.37 9.71 14.81 12.14 15.86C14.16 16.73 14.57 16.56 15.01 16.52C15.45 16.48 16.44 15.93 16.65 15.35C16.85 14.77 16.85 14.28 16.79 14.17C16.73 14.07 16.57 14.01 16.32 13.88C16.08 13.76 14.87 13.17 14.64 13.09C14.42 13 14.25 12.96 14.09 13.21C13.92 13.45 13.45 14.01 13.31 14.17C13.17 14.34 13.02 14.36 12.78 14.24C12.53 14.11 11.74 13.85 10.8 13.01C10.07 12.36 9.58 11.56 9.44 11.31C9.3 11.07 9.42 10.93 9.55 10.81C9.66 10.7 9.8 10.51 9.92 10.37C10.05 10.22 10.09 10.12 10.17 9.96C10.25 9.79 10.21 9.65 10.15 9.53C10.09 9.4 9.62 8.24 9.42 7.77C9.22 7.31 9.03 7.37 8.88 7.36C8.75 7.35 8.6 7.33 8.53 7.33Z" />
+    </svg>
+  );
+}
 
 export function WhatsAppWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const defaultMessage = encodeURIComponent(
     "Hi Yattib, I came across your portfolio and would like to discuss a project with you.",
@@ -12,65 +21,33 @@ export function WhatsAppWidget() {
   const whatsappUrl = `https://wa.me/254116608948?text=${defaultMessage}`;
 
   return (
-    <div className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
-      {/* Confirmation Popover Card */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className="mb-3 w-72 sm:w-80 bg-card border border-border rounded-xl shadow-xl p-4 text-foreground">
-            <div className="flex items-start justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#25D366] animate-pulse" />
-                <h4 className="text-sm font-semibold">Chat with Yattib</h4>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close"
-                className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors">
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+    <aside
+      aria-label="WhatsApp quick contact"
+      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Yattib on WhatsApp"
+        title="Chat with Yattib on WhatsApp"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="group flex items-center flex-row-reverse bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full p-1.5 shadow-[0_4px_14px_rgba(37,211,102,0.45)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.6)] transition-all duration-300 ease-out active:scale-95">
+        {/* Official WhatsApp Circular Emblem */}
+        <span className="h-12 w-12 sm:h-13 sm:w-13 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+          <WhatsAppIcon className="h-7 w-7 text-white" />
+        </span>
 
-            <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
-              Have a question or project brief? Connect directly with me on
-              WhatsApp. I typically reply as soon as possible.
-            </p>
-
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-1/3 text-xs"
-                onClick={() => setIsOpen(false)}>
-                Cancel
-              </Button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="w-2/3 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-md bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-xs transition-colors shadow-sm">
-                <span>Continue</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Action Button */}
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-label="Chat on WhatsApp"
-        className="h-13 w-13 p-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center hover:scale-105 active:scale-95">
-        <MessageCircle className="h-6 w-6" />
-      </button>
-    </div>
+        {/* Hotpoint-Style Expandable "Chat with us" Tooltip */}
+        <span
+          className={`overflow-hidden whitespace-nowrap text-xs sm:text-sm font-semibold text-white transition-all duration-300 ease-out ${
+            isHovered
+              ? "max-w-[140px] px-3 opacity-100"
+              : "max-w-0 px-0 opacity-0"
+          }`}>
+          Chat with us
+        </span>
+      </a>
+    </aside>
   );
 }
