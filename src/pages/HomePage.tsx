@@ -72,7 +72,7 @@ export default function HomePage() {
               <Link to="/projects">See my work</Link>
             </Button>
             <Button variant="hero-outline" size="lg" asChild>
-              <Link to="/contact">Get in touch</Link>
+              <Link to="/contact">Work with me</Link>
             </Button>
           </div>
         </div>
