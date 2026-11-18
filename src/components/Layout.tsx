@@ -231,15 +231,3 @@ export default function Layout({ children }: { children: ReactNode }) {
     </div>
   );
 }
-
-export default function Layout({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 pt-[73px] pb-16 lg:pb-0">
-        <AnimatePresence mode="wait">{children}</AnimatePresence>
-      </main>
-      <Footer />
-    </div>
-  );
-}
