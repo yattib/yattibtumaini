@@ -86,7 +86,7 @@ export default function HomePage() {
 
       {/* Selected Work: Bento Grid */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 max-w-5xl">
           <FadeUp>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
