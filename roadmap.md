@@ -16,3 +16,6 @@
 - [ ] Make Work photo previews clickable and verify both galleries.
 - [x] Use the supplied logo recolored to the dark-theme palette in the header and matching favicon; retain coordinated header colors.
 - [x] Reduce homepage Selected Work card padding and overall footprint without shrinking images or changing the grid arrangement.
+- [x] Require confirmation before opening WhatsApp, remove the chat label and enlarge the icon.
+- [x] Point the mobile Start a project button to the project enquiry form.
+- [x] Make dark mode the default theme.

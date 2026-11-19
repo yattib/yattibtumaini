@@ -1,6 +1,15 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
+function WhatsAppIcon({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -13,7 +22,7 @@ function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
 }
 
 export function WhatsAppWidget() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
 
   const defaultMessage = encodeURIComponent(
     "Hi Yattib, I came across your portfolio and would like to discuss a project with you.",
@@ -21,33 +30,36 @@ export function WhatsAppWidget() {
   const whatsappUrl = `https://wa.me/254116608948?text=${defaultMessage}`;
 
   return (
-    <aside
-      aria-label="WhatsApp quick contact"
-      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40">
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Yattib on WhatsApp"
-        title="Chat with Yattib on WhatsApp"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group flex items-center flex-row-reverse bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full p-1.5 shadow-[0_4px_14px_rgba(37,211,102,0.45)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.6)] transition-all duration-300 ease-out active:scale-95">
-        {/* Official WhatsApp Circular Emblem */}
-        <span className="h-12 w-12 sm:h-13 sm:w-13 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-          <WhatsAppIcon className="h-7 w-7 text-white" />
-        </span>
+    <aside aria-label="WhatsApp quick contact" className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:right-6">
+      <Button
+        type="button"
+        onClick={() => setConfirmationOpen(true)}
+        aria-label="Open WhatsApp contact confirmation"
+        title="Contact Yattib on WhatsApp"
+        className="h-16 w-16 rounded-full border-0 bg-[hsl(var(--whatsapp))] p-2 text-[hsl(var(--whatsapp-foreground))] shadow-lg transition-transform hover:bg-[hsl(var(--whatsapp-hover))] active:scale-95">
+        <WhatsAppIcon className="!h-10 !w-10" />
+      </Button>
 
-        {/* Hotpoint-Style Expandable "Chat with us" Tooltip */}
-        <span
-          className={`overflow-hidden whitespace-nowrap text-xs sm:text-sm font-semibold text-white transition-all duration-300 ease-out ${
-            isHovered
-              ? "max-w-[140px] px-3 opacity-100"
-              : "max-w-0 px-0 opacity-0"
-          }`}>
-          Chat with us
-        </span>
-      </a>
+      <Dialog open={confirmationOpen} onOpenChange={setConfirmationOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Continue to WhatsApp?</DialogTitle>
+            <DialogDescription>
+              You’ll leave this site and open a WhatsApp conversation with Yattib.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirmationOpen(false)}>
+              Cancel
+            </Button>
+            <Button asChild>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                Continue to WhatsApp
+              </a>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </aside>
   );
 }

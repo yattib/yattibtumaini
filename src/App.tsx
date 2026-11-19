@@ -46,7 +46,7 @@ function ScrollTop() {
 const App = () => (
   <ThemeProvider
     attribute="class"
-    defaultTheme="system"
+    defaultTheme="dark"
     enableSystem
     disableTransitionOnChange>
     <QueryClientProvider client={queryClient}>

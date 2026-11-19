@@ -75,7 +75,7 @@ export function StickyMobileCta() {
   if (!show || pathname === "/contact" || pathname === "/thank-you") return null;
   return (
     <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border p-3 flex gap-3">
-      <Button asChild className="flex-1"><Link to="/contact">Start a project</Link></Button>
+      <Button asChild className="flex-1"><Link to="/form">Start a project</Link></Button>
       <Button asChild variant="outline" className="flex-1"><Link to="/projects">See my work</Link></Button>
     </div>
   );
