@@ -196,7 +196,7 @@ export default function HomePage() {
                   <img
                     src={designCampaigns[0].items[0].image}
                     alt={designCampaigns[0].items[0].title}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </Link>
                 <div className="p-2.5 sm:p-3 flex flex-col flex-1">
@@ -227,7 +227,7 @@ export default function HomePage() {
                   <img
                     src={designCampaigns[1].items[0].image}
                     alt={designCampaigns[1].items[0].title}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </Link>
                 <div className="p-2.5 sm:p-3 flex flex-col flex-1">
@@ -258,7 +258,7 @@ export default function HomePage() {
                   <img
                     src={designCampaigns[2].items[0].image}
                     alt={designCampaigns[2].items[0].title}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </Link>
                 <div className="p-2.5 sm:p-3 flex flex-col flex-1">
