@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="961" viewBox="0 0 1536 961" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1536 961" xmlns:c2pa="http://c2pa.org/manifest">
 <defs>
 <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="549.7" y1="498.1" x2="543.9" y2="497.3">
 <stop offset="0.250" stop-color="#aeb5c2"/>
@@ -10185,7 +10185,7 @@
 <stop offset="0.931" stop-color="#1e81e4"/>
 </linearGradient>
 </defs>
-<rect id="Background" width="1536" height="961" fill="#080c15"/>
+<!--<rect id="Background" width="1536" height="961" fill="#080c15"/>-->
 <g id="Y_left">
 <path d="M548.00,499.00 L550.11,495.32 L544.27,494.55Z" fill="url(#g1)"/>
 <path d="M552.27,491.57 L540.46,490.02 L545.03,495.46 L549.68,496.07Z" fill="#afb5c3"/>
