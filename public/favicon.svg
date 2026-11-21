@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="160 0 900 900" role="img" aria-labelledby="title">
   <title id="title">Yattib Tumaini logo</title>
+  <ellipse cx="640" cy="405" rx="450" ry="125" transform="rotate(-29 640 405)" fill="none" stroke="#7d9bff" stroke-width="30"/>
   <path d="M268 203 L390 203 L505 340 L621 203 L750 203 L566 421 L566 585 L444 585 L444 421 Z" fill="#e9eefb"/>
   <path d="M568 203 L1000 203 L927 310 L800 310 L800 447 L687 520 L687 310 L628 310 Z" fill="#7d9bff"/>
   <path d="M688 498 L800 435 L800 628 L688 628 Z" fill="#7d9bff"/>
-  <path d="M300 495 C440 386 670 278 895 166 C1002 112 1057 132 1054 190 C1048 274 924 378 785 462 C625 558 454 650 315 664 C259 670 238 642 264 603 C276 583 296 562 321 543 C287 578 276 606 296 616 C334 638 444 592 573 524 C739 437 906 326 973 240 C1009 194 1006 164 974 165 C923 166 837 212 753 254 C564 350 403 445 300 495 Z" fill="#7d9bff"/>
+  <path d="M329.5 648.6 A450 125 -29 0 1 390.7 419.4 A450 125 -29 0 1 950.5 161.4" fill="none" stroke="#7d9bff" stroke-width="30" stroke-linecap="round"/>
 </svg>

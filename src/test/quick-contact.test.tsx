@@ -1,23 +1,24 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { StickyMobileCta } from "@/components/SiteExtras";
 
 describe("quick contact actions", () => {
-  it("asks before opening WhatsApp and offers the existing portfolio message", () => {
+  it("opens WhatsApp directly with the existing portfolio message", () => {
     render(<WhatsAppWidget />);
 
-    expect(screen.queryByRole("link", { name: "Continue to WhatsApp" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Open WhatsApp contact confirmation" }));
-
-    expect(screen.getByRole("heading", { name: "Continue to WhatsApp?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Continue to WhatsApp" })).toHaveAttribute(
+    const whatsappLink = screen.getByRole("link", { name: "Chat with Yattib on WhatsApp" });
+    expect(whatsappLink).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/254116608948?text="),
+    );
+    expect(whatsappLink).toHaveAttribute("target", "_blank");
+    expect(whatsappLink).toHaveAttribute(
       "href",
       expect.stringContaining(encodeURIComponent("Hi Yattib, I came across your portfolio and would like to discuss a project with you.")),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    return waitFor(() => expect(screen.queryByRole("heading", { name: "Continue to WhatsApp?" })).not.toBeInTheDocument());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("sends the mobile Start a project button to the project form", () => {

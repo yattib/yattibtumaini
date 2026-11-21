@@ -11,11 +11,13 @@
 - [x] Remove arrows from buttons and restore the homepage.
 - [x] Link the uploaded CV PDF and identify the three websites as internship projects.
 - [x] Remove Web application from contact services and verify the changes.
-- [ ] Remove Blog from the homepage, navigation, routes and sitemap.
-- [ ] Refresh the changed album, deduplicate and preserve newest-first ordering.
-- [ ] Make Work photo previews clickable and verify both galleries.
+- [x] Remove Blog from the homepage, navigation, routes and sitemap.
+- [x] Refresh the changed album, deduplicate and preserve newest-first ordering.
+- [x] Make Work photo previews clickable and verify both galleries.
 - [x] Use the supplied logo recolored to the dark-theme palette in the header and matching favicon; retain coordinated header colors.
 - [x] Reduce homepage Selected Work card padding and overall footprint without shrinking images or changing the grid arrangement.
 - [x] Require confirmation before opening WhatsApp, remove the chat label and enlarge the icon.
 - [x] Point the mobile Start a project button to the project enquiry form.
 - [x] Make dark mode the default theme.
+- [x] Restore direct WhatsApp opening while retaining the current button appearance.
+- [x] Rework the logo orbit to wrap around the initials like the supplied reference.

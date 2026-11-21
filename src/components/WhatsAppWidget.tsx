@@ -1,13 +1,4 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 function WhatsAppIcon({ className = "h-10 w-10" }: { className?: string }) {
   return (
@@ -22,44 +13,27 @@ function WhatsAppIcon({ className = "h-10 w-10" }: { className?: string }) {
 }
 
 export function WhatsAppWidget() {
-  const [confirmationOpen, setConfirmationOpen] = useState(false);
-
   const defaultMessage = encodeURIComponent(
     "Hi Yattib, I came across your portfolio and would like to discuss a project with you.",
   );
   const whatsappUrl = `https://wa.me/254116608948?text=${defaultMessage}`;
 
   return (
-    <aside aria-label="WhatsApp quick contact" className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:right-6">
+    <aside
+      aria-label="WhatsApp quick contact"
+      className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:right-6"
+    >
       <Button
-        type="button"
-        onClick={() => setConfirmationOpen(true)}
-        aria-label="Open WhatsApp contact confirmation"
+        asChild
+        variant="ghost"
+        aria-label="Chat with Yattib on WhatsApp"
         title="Contact Yattib on WhatsApp"
-        className="h-16 w-16 rounded-full border-0 bg-[hsl(var(--whatsapp))] p-2 text-[hsl(var(--whatsapp-foreground))] shadow-lg transition-transform hover:bg-[hsl(var(--whatsapp-hover))] active:scale-95">
-        <WhatsAppIcon className="!h-10 !w-10" />
+        className="h-16 w-16 rounded-full border-0 bg-[hsl(var(--whatsapp))] p-2 text-[hsl(var(--whatsapp-foreground))] shadow-lg transition-transform hover:bg-[hsl(var(--whatsapp-hover))] active:scale-95"
+      >
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon className="h-10 w-10" />
+        </a>
       </Button>
-
-      <Dialog open={confirmationOpen} onOpenChange={setConfirmationOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Continue to WhatsApp?</DialogTitle>
-            <DialogDescription>
-              You’ll leave this site and open a WhatsApp conversation with Yattib.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmationOpen(false)}>
-              Cancel
-            </Button>
-            <Button asChild>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                Continue to WhatsApp
-              </a>
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </aside>
   );
 }
