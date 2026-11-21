@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
@@ -6,7 +7,12 @@ import { projects, practiceNote, profile, experience } from "@/data/site";
 import { designCampaigns, featuredPhotos } from "@/data/media";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
+type Filter = "all" | "websites" | "design" | "photography";
+const filters: [Filter, string][] = [["all", "All"], ["websites", "Websites"], ["design", "Graphic design"], ["photography", "Photography"]];
+
 export default function ProjectsPage() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const show = (id: Filter) => filter === "all" || filter === id;
   return (
     <Page>
       <PageHero
@@ -15,10 +21,10 @@ export default function ProjectsPage() {
       />
       <nav aria-label="Work categories" className="border-b border-border bg-card">
         <div className="container mx-auto px-4 flex flex-wrap gap-3 py-4">
-          {[['websites', 'Websites'], ['design', 'Graphic design'], ['photography', 'Photography']].map(([id, label]) => <Button key={id} variant="ghost" asChild><a href={`#${id}`}>{label}</a></Button>)}
+          {filters.map(([id, label]) => <Button key={id} size="sm" variant={filter === id ? "default" : "outline"} aria-pressed={filter === id} onClick={() => setFilter(id)} className="rounded-full">{label}</Button>)}
         </div>
       </nav>
-      <section id="websites" className="py-16 bg-background">
+      {show("websites") && <section id="websites" className="py-16 bg-background">
         <div className="container mx-auto px-4 space-y-10">
           <div><h2 className="text-3xl text-foreground mb-3">Websites</h2><p className="text-muted-foreground">Front-end concepts and my personal portfolio. The internship practice projects are not the actual companies' official websites.</p></div>
           {projects.map((p, i) => (
@@ -52,15 +58,15 @@ export default function ProjectsPage() {
             More code is on my <a href={profile.github} target="_blank" rel="noreferrer" className="text-primary hover:underline underline-offset-4">GitHub profile</a>, and you can find me on <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-primary hover:underline underline-offset-4">LinkedIn</a>.
           </p>
         </div>
-      </section>
-      <section id="design" className="py-16 bg-muted/50">
+      </section>}
+      {show("design") && <section id="design" className="py-16 bg-muted/50">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl text-foreground mb-3">Graphic design</h2>
           <p className="text-muted-foreground leading-relaxed max-w-3xl mb-10">Social media posters designed while working under <strong className="text-foreground">RichlyRich Limited</strong>, a marketing agency, during my internship ({experience.dates}). The campaigns below are grouped by client company.</p>
           <div className="space-y-14">{designCampaigns.map((campaign) => <div key={campaign.company}><h3 className="text-xl text-foreground mb-5">{campaign.company} <span className="text-sm font-normal text-muted-foreground">· {campaign.items.length} designs</span></h3><PortfolioGallery items={campaign.items} kind="design" /></div>)}</div>
         </div>
-      </section>
-      <section id="photography" className="py-16 bg-background">
+      </section>}
+      {show("photography") && <section id="photography" className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl text-foreground mb-3">Photography</h2>
           <p className="text-muted-foreground mb-8">A personal practice in light, composition and moments worth keeping.</p>
@@ -70,7 +76,7 @@ export default function ProjectsPage() {
           </div>
           <div className="mt-12 border-t border-border pt-8"><h3 className="text-xl text-foreground mb-3">Media interests</h3><p className="text-muted-foreground">Alongside photography, I have a growing interest in videography and sound engineering exploring visual storytelling, editing, recording and mixing.</p></div>
         </div>
-      </section>
+      </section>}
       <ContactCta />
     </Page>
   );

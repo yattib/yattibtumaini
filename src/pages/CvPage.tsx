@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/MotionWrappers";
 import { Page, PageHero } from "@/components/PageBits";
 import { profile, projects, education, skills, experience, practiceNote } from "@/data/site";
-import cvAsset from "@/assets/cv.pdf.asset.json";
 
 function Heading({ children }: { children: string }) {
   return <h2 className="text-xl font-bold text-foreground border-b border-border pb-2 mb-4">{children}</h2>;
@@ -23,7 +22,7 @@ export default function CvPage() {
                 <p className="text-primary font-medium">{profile.role}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" asChild><a href={cvAsset.url} download="Yattib-Tumaini-CV.pdf" target="_blank" rel="noreferrer"><FileText className="h-4 w-4 mr-1" /> Save as PDF</a></Button>
+                <Button size="sm" asChild><a href="/Yattib-Tumaini-CV.pdf" download="Yattib-Tumaini-CV.pdf"><FileText className="h-4 w-4 mr-1" /> Save as PDF</a></Button>
                 <Button size="sm" variant="outline" asChild><Link to="/contact">Get in touch</Link></Button>
               </div>
               <ul className="space-y-3 text-sm text-muted-foreground">
